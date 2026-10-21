@@ -893,11 +893,28 @@ function renderLoadError(){
   if(currentPage !== '00'){ pager.hidden = true; catGrid.innerHTML = stateHtml('error'); catCount.textContent = ''; }
 }
 
+/* ---------- Copias livianas de las fotos ----------
+   Cuando existan /fotos/web400/{SKU}/{n}.webp (tarjetas, miniaturas) y /fotos/web800/{SKU}/{n}.webp (ficha) para TODAS las
+   fotos, poner COPIAS_WEB = true. El Sheet sigue con los enlaces originales (/fotos/{SKU}/{n}.jpg); aquí solo se arma la
+   dirección de la copia y, si una copia falla, la imagen vuelve sola a la original (ver onImageError). */
+const COPIAS_WEB = false;
+function photoSrc(url, size){
+  if(!COPIAS_WEB || !url) return url;
+  const m = url.match(/^(https:\/\/[^/?#]+\/fotos\/)([^?#]+)\.jpe?g$/i);
+  return m ? `${m[1]}web${size}/${m[2]}.webp` : url;
+}
+const origAttr = (url, size) => photoSrc(url, size) !== url ? ` data-orig="${escapeHtml(url)}"` : '';
+
 /* ---------- Fotos: aparecen con suavidad y nunca se ve una imagen rota ---------- */
 function markReady(img){ const box = img.closest('.photo'); if(box) box.classList.add('is-ready'); }
 function onImageError(img){
   const box = img.closest('.photo, .modal-photo, .mopt-th');
   if(!box || img.dataset.fallback) return;
+  if(img.dataset.orig && !img.dataset.triedOrig){            // la copia liviana no existe o falló: se usa la foto original
+    img.dataset.triedOrig = '1';
+    img.src = img.dataset.orig;
+    return;
+  }
   if(!img.dataset.retry){                      // un solo reintento por si el servidor de fotos estaba ocupado
     img.dataset.retry = '1';
     const src = img.getAttribute('src');
@@ -928,7 +945,7 @@ function cardHtml(p, {asRemove=false, group=false}={}){
     ? `<button class="card-remove" type="button" data-sku="${p.sku}" aria-label="Quitar de favoritos">${heartSvg()}</button>`
     : `<button class="card-fav${fav?' is-fav':''}" type="button" data-sku="${p.sku}" aria-label="${fav?'Quitar de favoritos':'Agregar a favoritos'}">${heartSvg()}</button>`;
   const photo = p.img
-    ? `<div class="photo"><img src="${escapeHtml(p.img)}" alt="${escapeHtml(p.name)}" loading="lazy" decoding="async" width="400" height="400">${tag}</div>`
+    ? `<div class="photo"><img src="${escapeHtml(photoSrc(p.img, 400))}"${origAttr(p.img, 400)} alt="${escapeHtml(p.name)}" loading="lazy" decoding="async" width="400" height="400">${tag}</div>`
     : `<div class="photo is-placeholder is-ready"><img src="assets/logo-suprema.png" alt="">${tag}</div>`;
   const id = group ? `data-group="${escapeHtml(p.sku)}"` : `data-sku="${p.sku}"`;
   return `<article class="card" ${id}>${heartBtn}${photo}<div class="info"><span class="code-row"><span class="code">${escapeHtml(p.sku)}</span></span><h2 class="name">${escapeHtml(p.name)}</h2><p class="size">${escapeHtml(p.medida)}</p><span class="price">${price}</span></div></article>`;
@@ -1261,16 +1278,17 @@ function setModalFavState(isFav, pending){
 function showGalleryImage(animate){
   const src = gallery.imgs[gallery.i];
   const apply = ()=>{
-    delete modalImg.dataset.fallback; delete modalImg.dataset.retry;
+    delete modalImg.dataset.fallback; delete modalImg.dataset.retry; delete modalImg.dataset.triedOrig;
+    if(src && photoSrc(src, 800) !== src) modalImg.dataset.orig = src; else delete modalImg.dataset.orig;
     modalPhoto.classList.toggle('is-placeholder', !src);
     modalImg.alt = gallery.name;
-    modalImg.src = src || 'assets/logo-suprema.png';
+    modalImg.src = src ? photoSrc(src, 800) : 'assets/logo-suprema.png';
     modalImg.classList.remove('is-swap');
   };
   if(animate){ modalImg.classList.add('is-swap'); setTimeout(apply, 150); } else apply();
   [...modalThumbs.children].forEach((b,k)=>b.setAttribute('aria-current', k===gallery.i?'true':'false'));
   const next = gallery.imgs[(gallery.i+1) % gallery.imgs.length];
-  if(next && gallery.imgs.length > 1) new Image().src = next;                // precarga la siguiente
+  if(next && gallery.imgs.length > 1) new Image().src = photoSrc(next, 800);                // precarga la siguiente
 }
 function stepGallery(d){
   const n = gallery.imgs.length;
@@ -1286,7 +1304,7 @@ function fillModal(d, animate){
   const multi = d.imgs.length > 1;
   galPrev.hidden = galNext.hidden = !multi;
   modalThumbs.hidden = !multi;
-  modalThumbs.innerHTML = multi ? d.imgs.map((u,k)=>`<button type="button" data-i="${k}" aria-label="Ver foto ${k+1}"><img src="${escapeHtml(u)}" alt="" loading="lazy"></button>`).join('') : '';
+  modalThumbs.innerHTML = multi ? d.imgs.map((u,k)=>`<button type="button" data-i="${k}" aria-label="Ver foto ${k+1}"><img src="${escapeHtml(photoSrc(u, 400))}"${origAttr(u, 400)} alt="" loading="lazy"></button>`).join('') : '';
   showGalleryImage(animate);
   document.getElementById('modalCode').textContent = d.code;
   document.getElementById('modalName').textContent = d.name;
@@ -1324,7 +1342,7 @@ function optionsHtml(it){
   const n = it.options.length, pics = n <= MINIATURAS_HASTA;
   const tiles = it.options.map((o,i)=>{
     const img = o.p.imgs[0];
-    const th = pics ? `<span class="mopt-th">${img ? `<img src="${escapeHtml(img)}" alt="" loading="lazy" decoding="async" width="96" height="96">` : '<img class="is-logo" src="assets/logo-suprema.png" alt="">'}</span>` : '';
+    const th = pics ? `<span class="mopt-th">${img ? `<img src="${escapeHtml(photoSrc(img, 400))}"${origAttr(img, 400)} alt="" loading="lazy" decoding="async" width="96" height="96">` : '<img class="is-logo" src="assets/logo-suprema.png" alt="">'}</span>` : '';
     return `<li><button class="mopt${pics ? '' : ' is-code'}" type="button" data-i="${i}" aria-pressed="false" aria-label="Opción ${escapeHtml(o.label)}"><span class="mopt-ck">${CHECK_ICON}</span>${th}<span class="mopt-lb">${escapeHtml(o.label)}</span></button></li>`;
   }).join('');
   return `<div class="mopt-head"><b>Opciones · ${n}</b><span id="moptState">Elige una opción</span></div>`
