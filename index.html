@@ -292,6 +292,7 @@ a.whatsapp-btn{text-decoration:none}
 .modal-thumbs button{flex:none;width:54px;height:54px;border-radius:13px;background:#faf5f8;border:1.5px solid transparent;padding:4px;transition:border-color .2s ease,transform .15s ease}
 .modal-thumbs button:active{transform:scale(.94)}
 .modal-thumbs button img{width:100%;height:100%;object-fit:contain}
+.modal-thumbs button.is-placeholder img{opacity:.4;padding:9px}
 .modal-thumbs button[aria-current="true"]{border-color:#d19abb}
 .modal-meta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
 .modal-meta[hidden]{display:none}
@@ -908,7 +909,7 @@ const origAttr = (url, size) => photoSrc(url, size) !== url ? ` data-orig="${esc
 /* ---------- Fotos: aparecen con suavidad y nunca se ve una imagen rota ---------- */
 function markReady(img){ const box = img.closest('.photo'); if(box) box.classList.add('is-ready'); }
 function onImageError(img){
-  const box = img.closest('.photo, .modal-photo, .mopt-th');
+  const box = img.closest('.photo, .modal-photo, .mopt-th, .modal-thumbs button');
   if(!box || img.dataset.fallback) return;
   if(img.dataset.orig && !img.dataset.triedOrig){            // la copia liviana no existe o falló: se usa la foto original
     img.dataset.triedOrig = '1';
