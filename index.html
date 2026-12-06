@@ -789,8 +789,10 @@ function buildCatalog(rows){
     const cell = k => cols[k] === undefined ? '' : String(r[cols[k]] ?? '').trim();
     const sku = cell('sku');
     if(!sku) continue;
-    const visible = isYes(cell('visible'));
-    const parent = cell('parent') || sku;                                  // sin «Código padre» cada fila es su propio producto
+    // Solo se muestra si está marcado «Sí» Y tiene al menos un «Enlace foto»: si un código se cambia y la foto
+    // queda desconectada, el producto se oculta en vez de salir con el logo de reemplazo.
+    const visible = isYes(cell('visible')) && cols.photos.some(ci => cleanUrl(r[ci]));
+    const parent = cell('parent') || sku;                                 // sin «Código padre» cada fila es su propio producto
     const variante = cell('variant');
     const isHead = !variante && parent.toUpperCase() === sku.toUpperCase();
     if(!visible && !isHead) continue;                                      // una fila no visible solo importa si es el «padre» del grupo
