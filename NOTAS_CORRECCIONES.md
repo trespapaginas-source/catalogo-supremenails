@@ -145,6 +145,14 @@ Documento de control para no repetir errores ya corregidos. Cada entrada indica 
 - **Despliegue:** `favicon.ico` vive en la raíz; al preparar la carpeta de despliegue incluirlo: `git archive main index.html favicon.ico assets`.
 - **Lección:** el archivo del logo trae su sombra recortada en el borde inferior; al reutilizarlo sobre otro fondo se ve un borde rectangular: difuminar el último 5 % del canal alfa.
 
+## 23. Opciones de variantes con el color real (círculos de color y acabados) (2026-12-06)
+- **Pedido del dueño:** en la ficha, las opciones de variantes de **color** (semipermanentes, acrílicos, geles, glitters) deben ser un círculo con el **color real del producto** en vez del código o de la foto del envase; al tocarlo se abre la foto del producto. Elegidas las opciones **A (color plano) + C (con acabado)**. Los diseños y medidas (DECOR056, pestañas, puntas, pinceles) no llevan color. Maqueta aprobada: https://claude.ai/artifact/4MydVTz62u6UhsAZV9XNAg
+- **Datos:** `colores.json` en la raíz, **por SKU** (no por fila del Sheet, para que mover filas no lo desordene). Formato en `tools/colores/README.md`. Se carga con `fetch('colores.json', {cache:'no-cache'})` al iniciar; si no carga o un SKU no está, la ficha queda como antes. Los colores salen de la foto (zona de lectura por producto) y de la etiqueta del envase; en los acrílicos M&Y `COL` manda el nombre cuando la foto no muestra el color (los blancos y transparentes salen azules en esas fotos). Las correcciones a mano van en `tools/colores/correcciones.json`.
+- **Código:** `colorOptionsHtml`, `drawColorGrid`, `drawFamilies`, `swatchHtml` (CSS `.mopt-th.sw` y `.fx-*`) en `index.html`. Un grupo usa círculos de color si al menos el 60 % de sus opciones están en `colores.json` (`isColorGroup`); la opción sin color (p. ej. `ACRI028-01`, la foto de 4 frascos) lleva un círculo claro con ícono de foto. Con más de 12 opciones hay buscador, «Por número / Por color» y filtros por familia (`colFam`). El nombre completo del color sale en «Elegida: COL089 · High Shiny Canary Green» y en el cuadro al pasar el mouse.
+- **Acabados (`fx`):** `glitter` (puntos de brillo), `gato` (destello diagonal), `duo` (mitad y mitad), `aurora` (degradado cónico; sin `c2` cae a perlado), `perla`, `metal`.
+- **Ojo:** `selectOption` y el resaltado de la opción usan `data-i` (índice real de la opción), **no** la posición en pantalla, porque con filtros y orden por color la lista cambia de orden.
+- **Lección:** `aspect-ratio` + `max-height` en la caja de la foto de una maqueta dejó que la imagen se saliera y tapara el código (misma causa que la entrada #10); y una palabra del nombre del producto («NEGRO» en «Gel de saturación negro») no es el color de cada variante.
+
 ---
 
 ## Reglas generales a respetar de aquí en adelante
@@ -166,3 +174,4 @@ Documento de control para no repetir errores ya corregidos. Cada entrada indica 
 16. **Cambio de foto con fundido:** precargar y decodificar la foto nueva antes de ocultar la anterior (entrada 19); nunca cambiar `src` y mostrar de inmediato una imagen remota que aún no cargó.
 17. **Probar en iPhone real** todo cambio en ventanas con scroll, capas, `transform`, `backdrop-filter` o cambios de imagen (entrada 20): el emulador de escritorio no reproduce los fallos de dibujo de Safari.
 18. **Tras renombrar un sistema, buscar todas las variantes del nombre** (`grep -i fav` y también `Fav` dentro de camelCase) y abrir la página con la consola visible antes de entregar (entrada 21).
+19. **Datos que se editan sin tocar el código** (como los colores): ligarlos por SKU en un archivo propio y hacer que la página siga funcionando si el archivo falta o un SKU no está (entrada 23).

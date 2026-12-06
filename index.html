@@ -348,6 +348,45 @@ body.has-cart-bar{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
 .mopt.is-code .mopt-ck{top:-6px;left:auto;right:-4px}
 .mopt-foot{margin:8px 0 0;font-size:10.5px;color:#75727b}
 .mopt-foot[hidden]{display:none}
+/* ---- opciones por color (datos en colores.json, por SKU): círculo con el color real y su acabado ---- */
+.mopt-tools{display:grid;gap:9px;margin:0 0 4px}
+.mopt-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mopt-search{flex:1 1 140px;min-width:0;display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:99px;border:1px solid #ecdde6;background:#fff;transition:border-color .2s ease,box-shadow .2s ease}
+.mopt-search:focus-within{border-color:#a54c78;box-shadow:0 0 0 3px #a54c7822}
+.mopt-search svg{width:15px;height:15px;stroke:#75727b;fill:none;stroke-width:2;flex:none}
+.mopt-search input{border:0;outline:0;background:transparent;width:100%;min-width:0;font-size:13px;color:var(--ink)}
+.mopt-seg{display:inline-flex;padding:3px;border-radius:99px;background:#f7e9f0;flex:none}
+.mopt-seg button{padding:6px 13px;border-radius:99px;font-size:12px;font-weight:500;color:#75727b;transition:background .2s ease,color .2s ease}
+.mopt-seg button[aria-pressed="true"]{background:#fff;color:#a54c78;font-weight:600;box-shadow:0 3px 8px #00000018}
+.mopt-fams{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}
+.mopt-fams::-webkit-scrollbar{display:none}
+.mopt-fam{flex:none;display:flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:99px;border:1px solid #ecdde6;background:#fff;font-size:12px;font-weight:500;color:var(--ink);transition:background .2s ease,border-color .2s ease}
+.mopt-fam i{width:11px;height:11px;border-radius:50%;box-shadow:inset 0 0 0 1px #14131829}
+.mopt-fam em{font-style:normal;color:#75727b;font-variant-numeric:tabular-nums}
+.mopt-fam[aria-pressed="true"]{background:#f7e9f0;border-color:#a54c78;color:#a54c78}
+.mopt-fam:focus-visible,.mopt-seg button:focus-visible{outline:2px solid #d19abb;outline-offset:2px}
+.mopt-grid.has-colors{grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:12px 4px}
+.mopt-empty{grid-column:1/-1;text-align:center;font-size:12.5px;color:#75727b;padding:22px 0}
+.mopt.is-color .mopt-ck{left:calc(50% + 12px)}
+.mopt.is-color:hover .mopt-th{transform:scale(1.08)}
+.mopt.is-color:active .mopt-th{transform:scale(.95)}
+.mopt-th.sw{--c:#cccccc;position:relative;width:48px;height:48px;background:var(--c);isolation:isolate}
+.mopt-th.sw::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 31% 25%,#ffffffa6,#fff0 46%);z-index:2}
+.mopt-th.sw::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 -6px 9px #00000021,inset 0 0 0 1px #1413180f;z-index:3}
+.mopt-th.sw.pale::after{box-shadow:inset 0 -6px 9px #00000012,inset 0 0 0 1px #14131833}
+.mopt-th.sw.fx-glitter{background:radial-gradient(circle at 22% 64%,#fff 0 1.3px,#fff0 2px),radial-gradient(circle at 71% 29%,#fff 0 1.5px,#fff0 2.2px),radial-gradient(circle at 57% 76%,var(--c2,#fffffff2) 0 1.7px,#fff0 2.4px),radial-gradient(circle at 38% 34%,var(--c3,#fff) 0 1.3px,#fff0 2px),radial-gradient(circle at 82% 63%,#fff 0 1.1px,#fff0 1.8px),radial-gradient(circle at 15% 36%,var(--c2,#fff) 0 1.2px,#fff0 1.9px),radial-gradient(circle at 48% 54%,#fff 0 .9px,#fff0 1.5px),radial-gradient(circle at 66% 50%,var(--c3,#fff) 0 1px,#fff0 1.7px),var(--c)}
+.mopt-th.sw.fx-gato{background:linear-gradient(118deg,#fff0 28%,var(--hl,#ffffffb3) 47%,#fff0 64%),radial-gradient(ellipse at 50% 125%,#00000066,#fff0 62%),var(--c)}
+.mopt-th.sw.fx-duo{background:linear-gradient(90deg,var(--c) 0 50%,var(--c2,var(--c)) 50% 100%)}
+.mopt-th.sw.fx-aurora{background:conic-gradient(from 205deg,var(--c),var(--c2,var(--c)),var(--c3,var(--c2,var(--c))),var(--c))}
+.mopt-th.sw.fx-perla{background:radial-gradient(circle at 70% 78%,#ffffff80,#fff0 40%),radial-gradient(circle at 30% 26%,#fffffff2,#fff0 55%),var(--c)}
+.mopt-th.sw.fx-metal{background:linear-gradient(135deg,var(--hi) 0%,var(--c) 46%,var(--lo) 100%)}
+.mopt-th.sw.is-nocolor{background:#faf5f8;color:#b09aa8}
+.mopt-th.sw.is-nocolor::before{display:none}
+.mopt-th.sw.is-nocolor svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;position:relative;z-index:1}
+.mopt-tip{position:fixed;z-index:9999;pointer-events:none;background:var(--ink);color:#fff;font-size:12px;padding:6px 10px;border-radius:8px;white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .12s ease}
+.mopt-tip.is-on{opacity:1}
+@media (max-width:760px){.mopt-search input{font-size:16px}.mopt-th.sw{width:46px;height:46px}.mopt-grid.has-colors{grid-template-columns:repeat(auto-fill,minmax(52px,1fr))}.mopt.is-color .mopt-ck{left:calc(50% + 11px)}}
+@media (prefers-reduced-motion:reduce){.mopt.is-color:hover .mopt-th,.mopt.is-color:active .mopt-th{transform:none}}
 .modal-cart-btn:disabled{opacity:.5;cursor:default;box-shadow:none}
 /* con selector, el precio y el botón del carrito quedan fijos al pie de la ficha */
 
@@ -1508,7 +1547,68 @@ const MINIATURAS_HASTA = 12;      // hasta aquí cada opción lleva una foto peq
 const modalOptions = document.getElementById('modalOptions');
 let modalGroup = null;            // {item, sel}  (sel = índice de la opción elegida, -1 ninguna)
 
-function optionsHtml(it){
+/* ---------- Colores de las variantes (archivo colores.json, por SKU) ----------
+   Donde la variante es un color (semipermanentes, acrílicos, geles, glitters) cada opción es un círculo con el color real
+   del producto (sacado de la foto y de la etiqueta del envase) y, si lo tiene, su acabado: brillo, ojo de gato, dos tonos,
+   aurora, perlado o metálico. Las opciones sin color en ese archivo, y los productos cuya variante es un diseño o una
+   medida, siguen como antes (foto circular o código). Si colores.json no carga, todo queda como antes. */
+let COLORS = {};                  // sku -> {c, c2, c3, fx, n}
+const HEX_RE = /^#[0-9a-f]{6}$/i;
+const COLOR_FX = {glitter:'con brillo', gato:'ojo de gato', duo:'dos tonos', aurora:'aurora', perla:'perlado', metal:'metálico'};
+const NOCOLOR_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10.5" r="1.6"/><path d="m4 17 5-4.5 3.5 3 3-2.5 4.5 4"/></svg>';
+async function loadColors(){
+  try{
+    const res = await fetch('colores.json', {cache:'no-cache'});
+    if(!res.ok) return;
+    const src = (await res.json() || {}).colores;
+    if(!src || typeof src !== 'object') return;
+    const out = {};
+    for(const [sku, v] of Object.entries(src)){
+      if(!v || !HEX_RE.test(v.c)) continue;
+      out[sku] = {c:v.c, c2: HEX_RE.test(v.c2) ? v.c2 : '', c3: HEX_RE.test(v.c3) ? v.c3 : '', fx: COLOR_FX[v.fx] ? v.fx : '', n: typeof v.n === 'string' ? v.n.slice(0,60) : ''};
+    }
+    COLORS = out;
+  }catch{}
+  if(modalGroup){ const s = modalGroup.sel; renderGroupOptions(); modalGroup.sel = s; applyPressed(); }   // la ficha ya estaba abierta
+}
+const colRgb = h => [1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const colHex = a => '#' + a.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');
+const colMix = (h,t,k) => colHex(colRgb(h).map((v,i)=>v + (t[i]-v)*k));
+function colHsv(h){
+  const [r,g,b] = colRgb(h).map(v=>v/255), mx = Math.max(r,g,b), mn = Math.min(r,g,b), d = mx-mn;
+  let H = 0; if(d){ H = mx===r ? ((g-b)/d)%6 : mx===g ? (b-r)/d+2 : (r-g)/d+4; H *= 60; if(H < 0) H += 360; }
+  return {h:H, s: mx ? d/mx : 0, v:mx};
+}
+const COLOR_FAMS = [['Rosas','#e98bb4'],['Rojos','#d23b3b'],['Naranjas','#f0953b'],['Amarillos','#f1d13a'],['Verdes','#4aa85f'],['Azules','#3f7fd0'],['Morados','#8a4fc0'],['Nudes','#e3c3ac'],['Neutros','#b9b6b4']];
+function colFam(c){
+  const {h,s,v} = colHsv(c);
+  if(s < .14 || v < .18) return 'Neutros';
+  if(h >= 10 && h < 55 && s < .42 && v > .58) return 'Nudes';
+  if(h >= 300 && h < 346) return 'Rosas';
+  if(h >= 346 || h < 12) return (v > .72 && s < .55) ? 'Rosas' : 'Rojos';
+  if(h < 45) return 'Naranjas'; if(h < 70) return 'Amarillos'; if(h < 165) return 'Verdes'; if(h < 255) return 'Azules';
+  return 'Morados';
+}
+const optColor = o => COLORS[o.p.sku] || null;
+const optName = o => (optColor(o) || {}).n || '';
+const optTitle = o => o.label + (optName(o) ? ' · ' + optName(o) : '');
+const isColorGroup = it => { const k = it.options.filter(optColor).length; return k >= 2 && k >= it.options.length * 0.6; };
+function swatchHtml(col){
+  if(!col) return `<span class="mopt-th sw is-nocolor">${NOCOLOR_ICON}</span>`;
+  let fx = col.fx; if(fx === 'aurora' && !col.c2) fx = 'perla';
+  const st = ['--c:' + col.c];
+  if(col.c2) st.push('--c2:' + col.c2);
+  if(col.c3) st.push('--c3:' + col.c3);
+  if(fx === 'gato') st.push('--hl:' + colMix(col.c2 || col.c, [255,255,255], .6));
+  if(fx === 'metal') st.push('--hi:' + colMix(col.c, [255,255,255], .45), '--lo:' + colMix(col.c, [0,0,0], .3));
+  const hv = colHsv(col.c);
+  return `<span class="mopt-th sw${fx ? ' fx-' + fx : ''}${hv.v > .86 && hv.s < .2 ? ' pale' : ''}" style="${st.join(';')}"></span>`;
+}
+
+let moptView = {q:'', fam:'Todos', sort:'num'};
+let moptUpd = null;               // actualiza el degradado y la nota «Desliza…» de la lista larga
+
+function photoOptionsHtml(it){
   const n = it.options.length, pics = n <= MINIATURAS_HASTA;
   const tiles = it.options.map((o,i)=>{
     const img = o.p.imgs[0];
@@ -1518,6 +1618,50 @@ function optionsHtml(it){
   return `<div class="mopt-head"><b>Opciones · ${n}</b><span id="moptState">Elige una opción</span></div>`
     + `<div class="mopt-wrap${n > 12 ? ' is-long' : ''}" id="moptWrap"><ul class="mopt-grid ${pics ? 'has-pics' : 'only-codes'}" id="moptGrid" role="group" aria-label="Opciones del producto">${tiles}</ul></div>`
     + (n > 12 ? '<p class="mopt-foot" id="moptFoot" hidden>Desliza para ver todas las opciones</p>' : '');
+}
+function colorOptionsHtml(it){
+  const n = it.options.length, many = n > 12;
+  const tools = many ? `<div class="mopt-tools">
+      <div class="mopt-row"><label class="mopt-search" for="moptSearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4" stroke-linecap="round"/></svg><input id="moptSearch" type="search" autocomplete="off" placeholder="Buscar color" aria-label="Buscar color"></label>
+      <div class="mopt-seg" role="group" aria-label="Ordenar"><button type="button" data-sort="num" aria-pressed="true">Por número</button><button type="button" data-sort="color" aria-pressed="false">Por color</button></div></div>
+      <div class="mopt-fams" id="moptFams" role="group" aria-label="Familia de color"></div></div>` : '';
+  return `<div class="mopt-head"><b>Opciones · ${n}</b><span id="moptState">Elige una opción</span></div>${tools}`
+    + `<div class="mopt-wrap${many ? ' is-long' : ''}" id="moptWrap"><ul class="mopt-grid has-colors" id="moptGrid" role="group" aria-label="Colores disponibles"></ul></div>`
+    + (many ? '<p class="mopt-foot" id="moptFoot" hidden>Desliza para ver todas las opciones</p>' : '');
+}
+const optionsHtml = it => isColorGroup(it) ? colorOptionsHtml(it) : photoOptionsHtml(it);
+
+function colorOrder(a, b){
+  const ca = optColor(a.o), cb = optColor(b.o), fa = ca ? colFam(ca.c) : 'Neutros', fb = cb ? colFam(cb.c) : 'Neutros';
+  if(fa !== fb) return COLOR_FAMS.findIndex(f=>f[0] === fa) - COLOR_FAMS.findIndex(f=>f[0] === fb);
+  const ha = colHsv(ca ? ca.c : '#b9b6b4'), hb = colHsv(cb ? cb.c : '#b9b6b4');
+  return (fa === 'Neutros' || fa === 'Nudes') ? hb.v - ha.v : (ha.h - hb.h || hb.v - ha.v);
+}
+function drawColorGrid(){
+  const grid = document.getElementById('moptGrid'); if(!grid || !modalGroup) return;
+  const it = modalGroup.item;
+  let list = it.options.map((o,i)=>({o,i}));
+  const q = normalize(moptView.q.trim());
+  if(q) list = list.filter(x=>normalize(x.o.label + ' ' + optName(x.o) + ' ' + x.o.p.sku).includes(q));
+  if(moptView.fam === 'Con brillo') list = list.filter(x=>{ const c = optColor(x.o); return c && c.fx && c.fx !== 'duo'; });
+  else if(moptView.fam !== 'Todos') list = list.filter(x=>{ const c = optColor(x.o); return (c ? colFam(c.c) : 'Neutros') === moptView.fam; });
+  if(moptView.sort === 'color') list.sort(colorOrder);
+  grid.innerHTML = list.length ? list.map(({o,i})=>{
+    const col = optColor(o), fx = col && col.fx ? ', ' + COLOR_FX[col.fx] : '';
+    const aria = o.label + (optName(o) ? ', ' + optName(o) : '') + fx;
+    return `<li><button class="mopt is-color" type="button" data-i="${i}" data-tip="${escapeHtml(optTitle(o) + fx)}" aria-pressed="${i === modalGroup.sel}" aria-label="${escapeHtml(aria)}"><span class="mopt-ck">${CHECK_ICON}</span>${swatchHtml(col)}<span class="mopt-lb">${escapeHtml(o.label)}</span></button></li>`;
+  }).join('') : '<li class="mopt-empty">Ningún color coincide con tu búsqueda.</li>';
+  grid.scrollTop = 0;
+  if(moptUpd) moptUpd();
+}
+function drawFamilies(){
+  const box = document.getElementById('moptFams'); if(!box || !modalGroup) return;
+  const opts = modalGroup.item.options, count = f => opts.filter(o=>{ const c = optColor(o); return (c ? colFam(c.c) : 'Neutros') === f; }).length;
+  const items = [['Todos', '', opts.length]];
+  COLOR_FAMS.forEach(([n,c])=>{ const k = count(n); if(k) items.push([n, c, k]); });
+  const br = opts.filter(o=>{ const c = optColor(o); return c && c.fx && c.fx !== 'duo'; }).length;
+  if(br) items.push(['Con brillo', 'linear-gradient(135deg,#fff 0 30%,#ffd86b 60%,#e590bd)', br]);
+  box.innerHTML = items.map(([n,c,k])=>`<button class="mopt-fam" type="button" data-fam="${escapeHtml(n)}" aria-pressed="${moptView.fam === n}">${c ? `<i style="background:${c}"></i>` : ''}${escapeHtml(n)}<em>${k}</em></button>`).join('');
 }
 
 function showGroupView(animate){
@@ -1529,8 +1673,34 @@ function showGroupView(animate){
   modalOverlay.dataset.sku = o ? o.sku : '';
   setModalCartState(o ? cart.has(o.sku) : false, !o);
   const st = document.getElementById('moptState');
-  st.textContent = o ? 'Elegida: ' + it.options[modalGroup.sel].label : 'Elige una opción';
+  st.textContent = o ? 'Elegida: ' + optTitle(it.options[modalGroup.sel]) : 'Elige una opción';
   st.classList.toggle('is-on', !!o);
+}
+
+function bindMoptScroll(){
+  const grid = document.getElementById('moptGrid'), wrap = document.getElementById('moptWrap'), foot = document.getElementById('moptFoot');
+  moptUpd = null;
+  if(!grid || !wrap.classList.contains('is-long')) return;
+  const upd = ()=>{
+    const over = grid.scrollHeight > grid.clientHeight + 4;
+    wrap.classList.toggle('at-end', !over || grid.scrollTop + grid.clientHeight >= grid.scrollHeight - 4);
+    if(foot) foot.hidden = !over;
+    hideMoptTip();
+  };
+  grid.addEventListener('scroll', upd, {passive:true});
+  moptUpd = upd;
+  requestAnimationFrame(upd);
+}
+function renderGroupOptions(){
+  moptView = {q:'', fam:'Todos', sort:'num'};
+  modalOptions.innerHTML = optionsHtml(modalGroup.item);
+  modalOptions.hidden = false;
+  bindMoptScroll();
+  if(document.getElementById('moptGrid').classList.contains('has-colors')){ drawFamilies(); drawColorGrid(); }
+}
+function applyPressed(){
+  modalOptions.querySelectorAll('.mopt').forEach(b=>b.setAttribute('aria-pressed', +b.dataset.i === modalGroup.sel));
+  showGroupView(false);
 }
 
 function openGroupModal(id){
@@ -1539,34 +1709,52 @@ function openGroupModal(id){
   modalGroup = {item: it, sel: -1};
   modalOverlay.querySelector('.product-modal').classList.add('is-variants');
   modalOverlay.querySelector('.product-modal').scrollTop = 0;
-  modalOptions.innerHTML = optionsHtml(it);
-  modalOptions.hidden = false;
+  renderGroupOptions();
   showGroupView(false);
   modalOverlay.classList.add('is-open');
   document.body.style.overflow = 'hidden';
-  const grid = document.getElementById('moptGrid'), wrap = document.getElementById('moptWrap'), foot = document.getElementById('moptFoot');
-  if(wrap.classList.contains('is-long')){
-    const upd = ()=>{
-      const over = grid.scrollHeight > grid.clientHeight + 4;
-      wrap.classList.toggle('at-end', !over || grid.scrollTop + grid.clientHeight >= grid.scrollHeight - 4);
-      if(foot) foot.hidden = !over;
-    };
-    grid.addEventListener('scroll', upd, {passive:true});
-    requestAnimationFrame(upd);
-  }
+  if(moptUpd) requestAnimationFrame(moptUpd);
 }
 
 function selectOption(i){
   if(!modalGroup) return;
   modalGroup.sel = modalGroup.sel === i ? -1 : i;
   scrollModalToPhoto();
-  modalOptions.querySelectorAll('.mopt').forEach((b,k)=>b.setAttribute('aria-pressed', k === modalGroup.sel));
+  modalOptions.querySelectorAll('.mopt').forEach(b=>b.setAttribute('aria-pressed', +b.dataset.i === modalGroup.sel));
   showGroupView(true);
 }
-modalOptions.addEventListener('click', e=>{ const b = e.target.closest('.mopt'); if(b) selectOption(+b.dataset.i); });
+modalOptions.addEventListener('click', e=>{
+  const sg = e.target.closest('.mopt-seg button'), fm = e.target.closest('.mopt-fam'), b = e.target.closest('.mopt');
+  if(sg){ moptView.sort = sg.dataset.sort; modalOptions.querySelectorAll('.mopt-seg button').forEach(x=>x.setAttribute('aria-pressed', x === sg)); drawColorGrid(); return; }
+  if(fm){ moptView.fam = fm.dataset.fam; modalOptions.querySelectorAll('.mopt-fam').forEach(x=>x.setAttribute('aria-pressed', x === fm)); drawColorGrid(); return; }
+  if(b) selectOption(+b.dataset.i);
+});
+modalOptions.addEventListener('input', e=>{ if(e.target.id === 'moptSearch'){ moptView.q = e.target.value; drawColorGrid(); } });
+
+/* nombre del color al pasar el mouse o enfocar con teclado (en el celular lo muestra la línea «Elegida») */
+const moptTip = document.createElement('div');
+moptTip.className = 'mopt-tip'; moptTip.setAttribute('role', 'tooltip');
+document.body.appendChild(moptTip);
+function showMoptTip(btn){
+  if(!btn || !btn.dataset.tip) return;
+  moptTip.textContent = btn.dataset.tip;
+  const r = btn.getBoundingClientRect(), w = moptTip.offsetWidth;
+  moptTip.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width/2 - w/2)) + 'px';
+  moptTip.style.top = Math.max(8, r.top - 34) + 'px';
+  moptTip.classList.add('is-on');
+}
+function hideMoptTip(){ moptTip.classList.remove('is-on'); }
+if(matchMedia('(hover:hover)').matches){
+  modalOptions.addEventListener('mouseover', e=>showMoptTip(e.target.closest('.mopt.is-color')));
+  modalOptions.addEventListener('mouseout', e=>{ if(e.target.closest('.mopt.is-color')) hideMoptTip(); });
+}
+modalOptions.addEventListener('focusin', e=>{ const b = e.target.closest('.mopt.is-color'); if(b && e.target.matches(':focus-visible')) showMoptTip(b); });
+modalOptions.addEventListener('focusout', hideMoptTip);
+loadColors();
 
 function closeProductModal(){
   modalGroup = null;
+  hideMoptTip();
   modalOverlay.classList.remove('is-open');
   document.body.style.overflow = '';
 }

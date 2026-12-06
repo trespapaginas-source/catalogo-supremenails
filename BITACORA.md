@@ -1,7 +1,7 @@
 # Bitácora del proyecto — Catálogo Supreme Nails
 
 > Para retomar el trabajo en otro computador sin perder contexto.
-> Última actualización: **2026-10-20** (el catálogo con lectura del Sheet, paginación y variantes ya está en `main` — commit `441d0b4` — y **publicado en producción**). Si algo de aquí contradice lo que ves en el código o en los paneles, **manda lo que ves** y corrige este documento.
+> Última actualización: **2026-12-06** (colores de variantes en rama aparte; lo demás, 2026-10-20) (el catálogo con lectura del Sheet, paginación y variantes ya está en `main` — commit `441d0b4` — y **publicado en producción**). Si algo de aquí contradice lo que ves en el código o en los paneles, **manda lo que ves** y corrige este documento.
 > Este repositorio es **público**: aquí no hay claves ni correos. Sí aparecen el ID de la Base de Google y el `gid` de su pestaña (`index.html`, constantes `SHEET_ID` y `SHEET_GID`): son necesarios para que la página lea el Sheet, que es **de solo lectura para el público**. Nadie puede editarlo ni borrarlo desde la página.
 
 Convención: **[VERIFICADO]** = se comprobó con una herramienta ese día. **[DECIDIDO]** = el dueño del proyecto lo decidió. **[PENDIENTE]** = falta decisión o acción.
@@ -49,6 +49,8 @@ Reglas permanentes (también en `CLAUDE.md`):
 **Carrito (2026-10-21, pendiente de publicar en producción si no se indica lo contrario arriba):** los favoritos se sustituyeron por un **carrito con cantidades**: icono con animación hasta el primer toque, barra inferior con el total, panel con − 2 +, y pedido por WhatsApp («Hacer pedido por WhatsApp») con nombre y ciudad. La ciudad se sugiere con `functions/api/ciudad.js` (Pages Function; **se publica solo si se despliega desde la raíz del repo**). Detalle y decisiones en `NOTAS_CORRECCIONES.md` #21. Vista previa para probar en celular: `https://prueba.catalogo-supremenails.pages.dev`.
 
 Vista previa (misma versión): `https://prueba.catalogo-supremenails.pages.dev`. Para publicar de nuevo: carpeta temporal solo con `index.html` y `assets/` (`git archive main index.html favicon.ico assets`) y `wrangler pages deploy <carpeta> --project-name catalogo-supremenails --branch main`.
+
+**Colores de las variantes (2026-12-06, rama `feat/colores-variantes`, solo en vista previa; no publicado):** las opciones de variantes de color son círculos con el color real y su acabado, leídos de `colores.json` (por SKU). Detalle en `NOTAS_CORRECCIONES.md` #23 y `tools/colores/README.md`. Pendiente: que el dueño revise `COLORES_VARIANTES_PROPUESTOS.csv` (7 colores por revisar) y apruebe antes de publicar. Esa rama incluye el arreglo «ocultar productos con Sí pero sin foto», que ya estaba en producción sin commit (`5e62acc`). Al desplegar hay que incluir **`colores.json`** (`git archive <rama> index.html colores.json favicon.ico assets`) y la carpeta `functions/` (ciudad).
 
 ## 4. Fuente de datos oficial
 
