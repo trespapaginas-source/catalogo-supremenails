@@ -368,6 +368,7 @@ body.has-cart-bar{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
 .mopt-grid.has-colors{grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:12px 4px}
 .mopt-empty{grid-column:1/-1;text-align:center;font-size:12.5px;color:#75727b;padding:22px 0}
 .mopt.is-color .mopt-ck{left:calc(50% + 12px)}
+.mopt.is-color .mopt-lb{text-align:center;line-height:1.15;max-width:100%}
 .mopt.is-color:hover .mopt-th{transform:scale(1.08)}
 .mopt.is-color:active .mopt-th{transform:scale(.95)}
 .mopt-th.sw{--c:#cccccc;position:relative;width:48px;height:48px;background:var(--c);isolation:isolate}
@@ -1565,7 +1566,7 @@ async function loadColors(){
     const out = {};
     for(const [sku, v] of Object.entries(src)){
       if(!v || !HEX_RE.test(v.c)) continue;
-      out[sku] = {c:v.c, c2: HEX_RE.test(v.c2) ? v.c2 : '', c3: HEX_RE.test(v.c3) ? v.c3 : '', fx: COLOR_FX[v.fx] ? v.fx : '', n: typeof v.n === 'string' ? v.n.slice(0,60) : ''};
+      out[sku] = {c:v.c, c2: HEX_RE.test(v.c2) ? v.c2 : '', c3: HEX_RE.test(v.c3) ? v.c3 : '', fx: COLOR_FX[v.fx] ? v.fx : '', n: typeof v.n === 'string' ? v.n.slice(0,60) : '', l: typeof v.l === 'string' ? v.l.slice(0,28) : ''};
     }
     COLORS = out;
   }catch{}
@@ -1591,7 +1592,9 @@ function colFam(c){
 }
 const optColor = o => COLORS[o.p.sku] || null;
 const optName = o => (optColor(o) || {}).n || '';
-const optTitle = o => o.label + (optName(o) ? ' · ' + optName(o) : '');
+/* `l` (opcional en colores.json) = nombre a mostrar bajo el círculo cuando el código de la variante no dice nada (Bota, Pino…) */
+const optLabel = o => (optColor(o) || {}).l || o.label;
+const optTitle = o => optLabel(o) + (optName(o) && optName(o) !== optLabel(o) ? ' · ' + optName(o) : '');
 const isColorGroup = it => { const k = it.options.filter(optColor).length; return k >= 2 && k >= it.options.length * 0.6; };
 function swatchHtml(col){
   if(!col) return `<span class="mopt-th sw is-nocolor">${NOCOLOR_ICON}</span>`;
@@ -1642,14 +1645,14 @@ function drawColorGrid(){
   const it = modalGroup.item;
   let list = it.options.map((o,i)=>({o,i}));
   const q = normalize(moptView.q.trim());
-  if(q) list = list.filter(x=>normalize(x.o.label + ' ' + optName(x.o) + ' ' + x.o.p.sku).includes(q));
+  if(q) list = list.filter(x=>normalize(x.o.label + ' ' + optLabel(x.o) + ' ' + optName(x.o) + ' ' + x.o.p.sku).includes(q));
   if(moptView.fam === 'Con brillo') list = list.filter(x=>{ const c = optColor(x.o); return c && c.fx && c.fx !== 'duo'; });
   else if(moptView.fam !== 'Todos') list = list.filter(x=>{ const c = optColor(x.o); return (c ? colFam(c.c) : 'Neutros') === moptView.fam; });
   if(moptView.sort === 'color') list.sort(colorOrder);
   grid.innerHTML = list.length ? list.map(({o,i})=>{
     const col = optColor(o), fx = col && col.fx ? ', ' + COLOR_FX[col.fx] : '';
-    const aria = o.label + (optName(o) ? ', ' + optName(o) : '') + fx;
-    return `<li><button class="mopt is-color" type="button" data-i="${i}" data-tip="${escapeHtml(optTitle(o) + fx)}" aria-pressed="${i === modalGroup.sel}" aria-label="${escapeHtml(aria)}"><span class="mopt-ck">${CHECK_ICON}</span>${swatchHtml(col)}<span class="mopt-lb">${escapeHtml(o.label)}</span></button></li>`;
+    const aria = optLabel(o) + (optName(o) && optName(o) !== optLabel(o) ? ', ' + optName(o) : '') + fx;
+    return `<li><button class="mopt is-color" type="button" data-i="${i}" data-tip="${escapeHtml(optTitle(o) + fx)}" aria-pressed="${i === modalGroup.sel}" aria-label="${escapeHtml(aria)}"><span class="mopt-ck">${CHECK_ICON}</span>${swatchHtml(col)}<span class="mopt-lb">${escapeHtml(optLabel(o))}</span></button></li>`;
   }).join('') : '<li class="mopt-empty">Ningún color coincide con tu búsqueda.</li>';
   grid.scrollTop = 0;
   if(moptUpd) moptUpd();

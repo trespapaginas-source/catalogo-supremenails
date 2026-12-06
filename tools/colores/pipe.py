@@ -27,6 +27,8 @@ SPEC={
  'SEMI007':dict(reg=[(.16,.50,.34,.92)]),
  'SEMI008':dict(reg=[(.38,.60,.62,.72)]),
  'SEMI015':dict(reg=[(.64,.04,.78,.26)]),
+ 'SEMI016':dict(reg=[(.66,.03,.76,.30),(.14,.10,.36,.20)],fx='glitter',multi=True),
+ 'SEMI021':dict(reg=[(.22,.55,.52,.88)]),
  'SEMI018':dict(reg=[(.41,.445,.59,.53),(.41,.70,.59,.82)]),
  'SEMI019':dict(reg=[(.28,.58,.72,.85)]),
  'SEMI023':dict(reg=[(.38,.12,.62,.85)],fx='gato',multi=True),
@@ -39,7 +41,7 @@ SPEC={
  'SEMIVS0002':dict(reg=[(.30,.12,.70,.95)]),
  'SEMIVS0003':dict(reg=[(.30,.12,.70,.95)]),
 }
-EXCLUDE={'SEMI016','SEMI021'}      # variantes que son diseños / promociones, no colores
+EXCLUDE=set()      # (SEMI016 y SEMI021 ya no se excluyen: cada variante es un esmalte de otro color)
 def spec_for(sku,parent):
     p=parent.upper()
     if p=='ACRI028': return SPEC['ACRI028-COL'] if '-COL' in sku else (SPEC['ACRI028-AC'] if '-AC' in sku else None)

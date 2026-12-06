@@ -13,6 +13,7 @@ for sku,e in sorted(C.items()):
         if e.get(k): r[k]=e[k]
     if e.get('fx'): r['fx']=e['fx']
     if e.get('etiqueta'): r['n']=e['etiqueta']
+    if e.get('rotulo'): r['l']=e['rotulo']        # nombre a mostrar bajo el círculo (variantes con nombre de diseño)
     out[sku]=r
 for sku,v in corr.items():
     if not HEX.match(v.get('c','')): print('correccion ignorada (color no válido):',sku); continue

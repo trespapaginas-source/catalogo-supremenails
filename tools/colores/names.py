@@ -37,3 +37,7 @@ BRILLO={'DONUT','GOLD COAST','LAS VEGAS','GALAXY','REFLECTIVE DIAMOND','NEON REF
 PALABRAS=[('NEGRO','#141414'),('BLANCO','#F7F7F5'),('AZUL','#2A57C9'),('ROSA','#F27BA0'),('ROJO','#D61F26'),('NARANJA','#F5841F'),
  ('AMARILLO','#F6D21A'),('PURPURA','#6A2C91'),('MORADO','#7B3FA0'),('DORADO','#D4AF37'),('VERDE','#2E9B52'),
  ('GOLD','#D4AF37'),('SILVER','#C0C0C0'),('PLATA','#C0C0C0'),('PINK','#F4B6C6'),('NUDE','#E8C4B0'),('WHITE','#F7F7F5'),('WITHE','#F7F7F5'),('CLEAR','#EFEFEF')]
+
+# Variantes cuyo nombre es el del diseño pero que son esmaltes de color: nombre para mostrar bajo el círculo
+ROTULOS={'SEMI016-BOTA':'Bota','SEMI016-PINO':'Pino','SEMI016-BAMB':'Bambalina','SEMI016-SANTAC':'Santa Claus',
+ 'SEMI016-COPODN':'Copo de nieve','SEMI016-CAMP':'Campana','SEMI016-NOCHEB':'Noche Buena'}

@@ -3,10 +3,11 @@
 El catálogo lee `colores.json` (raíz del repo, por SKU) y dibuja cada opción como un círculo con el color real y, si lo tiene,
 su acabado (`fx`: `glitter`, `gato`, `duo`, `aurora`, `perla`, `metal`). Si un SKU no está en el archivo, o el archivo no carga,
 la ficha se ve como antes (foto circular o código). Solo llevan color las variantes que **son un color** (semipermanentes,
-acrílicos, geles, glitters); los diseños y medidas (DECOR056, pestañas, puntas…) no se tocan.
+acrílicos, geles, glitters); los diseños y medidas (DECOR056, pestañas, puntas…) no se tocan. SEMI016 (colección navideña) y SEMI021 sí: sus variantes son esmaltes de distinto color aunque se llamen Bota o Pino.
 
-Formato: `{"version":1,"colores":{"ACRI028-COL089":{"c":"#C9D95C","fx":"glitter","n":"High Shiny Canary Green"}}}`
-(`c` color principal; `c2`/`c3` colores extra para dos tonos, aurora o destellos; `n` nombre del color en la etiqueta).
+Formato: `{"version":1,"colores":{"ACRI028-COL089":{"c":"#A0AF76","fx":"glitter","n":"High Shiny Canary Green"}}}`
+(`c` color principal; `c2`/`c3` colores extra para dos tonos, aurora o destellos; `n` nombre del color en la etiqueta;
+`l` nombre que se muestra bajo el círculo cuando el código de la variante no dice nada, como Bota o Pino en SEMI016).
 
 ## Cómo se calcularon
 1. De la foto: cada producto tiene una zona donde se ve el producto (punta del pincel, tapa del pote, banda del frasco, polvo…).

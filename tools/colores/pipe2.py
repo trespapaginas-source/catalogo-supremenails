@@ -58,10 +58,13 @@ def name_color(o):
     for w,hx in N.PALABRAS:
         if re.search(r'\b'+w+r'\b',up): return rgb(hx),None
     return None,None
-THIN={'SEMI024','SEMI030','SEMI031','SEMI032','SEMI038','SEMI044','SEMI015'}
+THIN={'SEMI016','SEMI021','SEMI024','SEMI030','SEMI031','SEMI032','SEMI038','SEMI044','SEMI015'}
 BRIGHT={'GLITT003','GLITT004','GLITT020','GLITT022','GLITT001','GELMY018','GELMY010','GELMY012'}
 # correcciones puntuales (visible en la hoja de revisión): sku -> hex
-MANUAL={'ACRI028-COL079':('#9A6FC4','kaleidoscopio: lila con amarillo y rosa (etiqueta)'),'GELMY015-01':('#F4F4F2','tapa blanca con aro negro'),'GEL001-01':('#D4AF37','dorado (nombre del producto)'),'GEL001-02':('#C0C0C0','plateado (nombre del producto)')}
+MANUAL={'SEMI016-BOTA':('#D81B22','rojo vivo del pincel'),'SEMI016-PINO':('#237A43','verde del pincel'),
+ 'SEMI016-BAMB':('#D2A54B','dorado con rojo y verde (brillo multicolor)'),'SEMI016-SANTAC':('#B3151C','rojo con brillo'),
+ 'SEMI016-COPODN':('#B4CBD8','azul hielo con plata'),'SEMI016-CAMP':('#B7B9BB','plata con brillo'),'SEMI016-NOCHEB':('#1B3FC4','azul con brillo'),
+ 'SEMI021-07':('#161616','esmalte negro (frasco negro)'),'SEMI021-012':('#C9C7E0','esmalte lila (frasco lila)'),'ACRI028-COL079':('#9A6FC4','kaleidoscopio: lila con amarillo y rosa (etiqueta)'),'GELMY015-01':('#F4F4F2','tapa blanca con aro negro'),'GEL001-01':('#D4AF37','dorado (nombre del producto)'),'GEL001-02':('#C0C0C0','plateado (nombre del producto)')}
 if __name__=='__main__':
     out={}
     for o in T:
@@ -122,7 +125,12 @@ if __name__=='__main__':
             e.pop('c2',None); e.pop('c3',None)
         if P=='GEL001': e['fx']='metal'
         if P=='GELMY013' or P=='GEL003': pass
+        EX={'SEMI016-BAMB':{'c2':'#C8402F','c3':'#4C9A5A'},'SEMI016-COPODN':{'c2':'#EEF2F5'}}
+        if o['sku'] in EX: e.update(EX[o['sku']]); e['review']=True
         if o['sku']=='ACRI028-COL079': e['fx']='aurora'; e['c2']='#D7DC4B'; e['c3']='#C95FA8'; e['review']=True
+        if o['sku'] in N.ROTULOS: e['rotulo']=N.ROTULOS[o['sku']]
+        if o['sku'] in ('SEMI016-BOTA','SEMI016-PINO'): e['fx']=None; e.pop('c2',None); e.pop('c3',None)      # esmalte liso, sin brillo
+        if o['sku']=='SEMI021-01': continue                      # foto de promoción con varios frascos: sin color
         out[o['sku']]=e
     json.dump(out,open('colores_v2.json','w'))
     print(len(out),'variantes;',sum(1 for e in out.values() if e['review']),'marcadas para revisar')
