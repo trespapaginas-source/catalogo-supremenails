@@ -154,6 +154,13 @@ Documento de control para no repetir errores ya corregidos. Cada entrada indica 
 - **Ojo:** `selectOption` y el resaltado de la opción usan `data-i` (índice real de la opción), **no** la posición en pantalla, porque con filtros y orden por color la lista cambia de orden.
 - **Lección:** `aspect-ratio` + `max-height` en la caja de la foto de una maqueta dejó que la imagen se saliera y tapara el código (misma causa que la entrada #10); y una palabra del nombre del producto («NEGRO» en «Gel de saturación negro») no es el color de cada variante.
 
+## 24. Copias livianas de las fotos: preparado y APAGADO (2026-10-21)
+- **Qué hay:** en `index.html`, constante `COPIAS_WEB = false` y la función `photoSrc(url, size)`. Encendida, convierte `…/fotos/{SKU}/{n}.jpg` en `…/fotos/web400/{SKU}/{n}.webp` (tarjetas, miniaturas redondas del selector, tira de miniaturas de la ficha, favoritos) o `…/fotos/web800/{SKU}/{n}.webp` (foto grande de la ficha y su precarga). Los enlaces del Sheet **no cambian** (siguen siendo las originales; Shopify las usa). Una URL que no sea del servidor de fotos (otro host, otro formato) se deja igual.
+- **Respaldo:** cada `<img>` con copia lleva `data-orig` con la original; en `onImageError`, si la copia falla se cambia a la original antes del reintento y del logo. Así una copia que falte nunca deja una foto rota.
+- **Probado (con el interruptor encendido en una copia de prueba y copias locales):** con copia → usa `web400`/`web800`; sin copia → vuelve sola a la original (23 de 24 tarjetas, ficha y miniaturas); consola limpia. Apagado, ninguna URL cambia.
+- **Para encender (no hacerlo antes):** (1) el chat de la app de fotos confirma que existen las copias de **todas** las fotos (hoy 1.030 originales) y da 2 URL de ejemplo; (2) poner `COPIAS_WEB = true`; (3) probar y publicar; (4) subir `MINIATURAS_HASTA` (hoy 12) y valorar `PRODUCTOS_POR_PAGINA` (hoy 24). Si se enciende sin copias, cada foto hace una petición fallida extra antes de la original.
+- **Riesgo a vigilar:** una foto **sustituida** (misma clave) con la copia vieja mostraría la foto anterior; las fotos nuevas sin copia caen a la original (pesada). Se le pidió al chat de la app de fotos que genere/refresque las copias al guardar o sustituir una foto (mensaje enviado el 2026-10-21). Cache del servidor de fotos: `private, max-age=60`.
+
 ---
 
 ## Reglas generales a respetar de aquí en adelante
