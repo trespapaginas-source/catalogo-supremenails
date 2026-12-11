@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f5e3ed">
+<title>Revisión del catálogo · Supreme Nails</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<style>
+:root{
+  --ink:#141318; --muted:#55555f; --line:#e3d7de; --pink:#edc7dc; --pink-soft:#f5e3ed; --lav:#e8dcf0;
+  --paper:#fff; --card:#fbfafb;
+  --ok:#2f7d4f; --ok-bg:#e4f3ea; --warn:#9a5b00; --warn-bg:#fdf0d5; --info:#55555f; --info-bg:#eeeaee;
+  --sans:"Montserrat","Avenir Next","Segoe UI",sans-serif;
+  --serif:"Bodoni 72","Didot","Bodoni MT",Georgia,serif;
+}
+*{box-sizing:border-box;margin:0}
+body{background:#dcd9dc;color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.45;-webkit-text-size-adjust:100%}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 60px}
+header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px}
+h1{font:400 30px/1.05 var(--serif);letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:12px;margin-top:6px}
+.badge-ro{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;background:var(--lav);border-radius:99px;padding:5px 12px;margin-top:8px}
+button{font:inherit;cursor:pointer}
+.btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:var(--paper);font-size:13px;font-weight:600;color:var(--ink);transition:background .2s ease,border-color .2s ease,transform .1s ease}
+.btn:hover{background:var(--pink-soft);border-color:var(--pink)}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,.sum:focus-visible,.search input:focus-visible,.more:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.btn[disabled]{opacity:.6;cursor:progress}
+.btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn.spin svg{animation:giro 1s linear infinite}
+@keyframes giro{to{transform:rotate(360deg)}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:18px}
+.stat{background:var(--paper);border-radius:16px;padding:14px 16px}
+.stat b{display:block;font:400 26px/1 var(--serif)}
+.stat span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.card{background:var(--paper);border-radius:18px;margin-bottom:10px;overflow:hidden;box-shadow:0 1px 0 rgba(20,19,24,.04)}
+.sum{width:100%;display:flex;align-items:center;gap:14px;padding:16px 18px;border:0;background:none;text-align:left;color:inherit;transition:background .2s ease}
+.sum:hover{background:var(--card)}
+.sum .txt{flex:1;min-width:0}
+.sum .ttl{display:block;font-weight:600;font-size:14px}
+.sum .desc{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.chip{flex:none;min-width:34px;text-align:center;font-weight:700;font-size:12px;border-radius:99px;padding:5px 11px}
+.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.warn{background:var(--warn-bg);color:var(--warn)} .chip.info{background:var(--info-bg);color:var(--info)}
+.chev{flex:none;width:18px;height:18px;stroke:var(--muted);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s ease}
+.card.open .chev{transform:rotate(180deg)}
+.body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.card.open .body{grid-template-rows:1fr}
+.body>div{overflow:hidden}
+.inner{padding:0 18px 18px;border-top:1px solid var(--line)}
+.how{background:var(--pink-soft);border-radius:12px;padding:10px 14px;margin:14px 0 12px;font-size:12.5px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.search{flex:1;min-width:180px;display:flex;align-items:center;height:36px;border:1px solid var(--line);border-radius:99px;background:#fff;padding:0 14px}
+.search input{border:0;outline:0;background:none;font:inherit;font-size:13px;width:100%}
+.mini{height:36px;padding:0 14px;font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:8px;border-bottom:1px solid #f0e8ed;vertical-align:top}
+td.sku{font-weight:600;white-space:nowrap}
+td.det{color:var(--muted)}
+a.go{color:var(--ink);font-weight:600;font-size:12px;text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:3px;white-space:nowrap}
+a.go:hover{text-decoration-color:var(--ink)}
+.more{margin:12px auto 0;display:block}
+.empty{padding:18px 4px;color:var(--muted);text-align:center}
+.estado{text-align:center;color:var(--muted);padding:40px 0}
+.error{background:#fde7e7;color:#8a1f1f;border-radius:14px;padding:14px 18px;margin-bottom:14px;display:none}
+.foot{color:var(--muted);font-size:11.5px;text-align:center;margin-top:22px}
+@media (max-width:640px){
+  h1{font-size:26px}
+  table,thead,tbody,tr,td{display:block}
+  thead{display:none}
+  tr{padding:10px 2px;border-bottom:1px solid #f0e8ed}
+  td{border:0;padding:1px 6px}
+  td.sku{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Revisión del catálogo</h1>
+      <p class="sub" id="cuando">Cargando el Sheet…</p>
+      <span class="badge-ro">Solo lectura · no modifica nada</span>
+    </div>
+    <button class="btn" id="btnAct" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>
+      <span>Actualizar</span>
+    </button>
+  </header>
+
+  <div class="error" id="err" role="alert"></div>
+  <div class="stats" id="stats"></div>
+  <div id="checks"><p class="estado">Leyendo el Sheet y calculando las revisiones…</p></div>
+  <p class="foot">Lee el mismo Sheet que el catálogo, en vivo. Para corregir algo, abre la fila con «Abrir en el Sheet».</p>
+</div>
+
+<script>
+/* ============================================================
+   Revisión del catálogo — SOLO LECTURA.
+   Lee el mismo Sheet y el mismo colores.json que el catálogo y calcula revisiones.
+   No escribe nada en ningún sitio. Las revisiones están en CHECKS (abajo): agregar una es agregar un bloque.
+   ============================================================ */
+const SHEET_ID  = '1IFC2DnsP6_4mmy7uA76qCl4f3-SisPxRGg0Gq6nOQM8';
+const SHEET_GID = '1138861653';
+const CSV_URL   = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/export?format=csv&gid=' + SHEET_GID;
+/* Categorías cuyas variantes SON colores (llevan círculo en la ficha). Decoración, pestañas, puntas, aceites, pinceles… no. */
+const CATEGORIAS_DE_COLOR = ['semipermanentes','acrilicos','gel'];
+const PAGE = 50;
+
+const norm = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,' ').trim();
+const esc  = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num  = s => { const d = String(s ?? '').replace(/[^\d]/g,''); return d ? parseInt(d,10) : 0; };
+
+function parseCSV(text){
+  text = String(text).replace(/^﻿/,'');
+  const rows = []; let row = [], cell = '', q = false;
+  for(let i=0;i<text.length;i++){
+    const c = text[i];
+    if(q){ if(c === '"'){ if(text[i+1] === '"'){ cell += '"'; i++; } else q = false; } else cell += c; }
+    else if(c === '"') q = true;
+    else if(c === ','){ row.push(cell); cell = ''; }
+    else if(c === '\n' || c === '\r'){ if(c === '\r' && text[i+1] === '\n') i++; row.push(cell); cell = ''; rows.push(row); row = []; }
+    else cell += c;
+  }
+  if(cell !== '' || row.length){ row.push(cell); rows.push(row); }
+  return rows;
+}
+
+/* Filas del Sheet -> objetos con su número de fila real (para el enlace a la celda) */
+function leerFilas(csv){
+  const rows = parseCSV(csv);
+  let h = -1, heads = [];
+  for(let r=0;r<Math.min(rows.length,40);r++){
+    const hh = rows[r].map(norm);
+    if(hh.includes('codigo unico (sku)') && hh.includes('nombre')){ h = r; heads = hh; break; }
+  }
+  if(h < 0) throw new Error('No encontré la fila de encabezados del Sheet. ¿Cambió el nombre de «Código Único (SKU)» o «Nombre»?');
+  const col = n => heads.indexOf(n);
+  const C = {
+    sku:col('codigo unico (sku)'), padre:col('codigo padre'), variante:col('variante'), nombre:col('nombre'),
+    categoria:col('categoria'), p1:col('precio de venta 1'), p2:col('precio de venta 2'), foto:col('foto'),
+    visible:col('visible en catalogo'), foto1:col('enlace foto 1')
+  };
+  const falta = Object.entries(C).filter(([k,v]) => v < 0 && k !== 'p2' && k !== 'foto' && k !== 'foto1').map(([k])=>k);
+  if(falta.length) throw new Error('Faltan columnas en el Sheet: ' + falta.join(', '));
+  const out = [];
+  for(let r=h+1;r<rows.length;r++){
+    const x = rows[r], v = i => i >= 0 ? String(x[i] ?? '').trim() : '';
+    if(!v(C.sku) && !v(C.nombre) && !v(C.padre)) continue;
+    out.push({
+      fila:r+1, sku:v(C.sku), padre:v(C.padre), variante:v(C.variante), nombre:v(C.nombre), categoria:v(C.categoria),
+      p1:num(v(C.p1)), p2:num(v(C.p2)), p2txt:v(C.p2), p1txt:v(C.p1),
+      foto:norm(v(C.foto)), visible:/^(si|sí|s)$/i.test(norm(v(C.visible))) || norm(v(C.visible)) === 'si', foto1:v(C.foto1)
+    });
+  }
+  return out;
+}
+
+const urlFila = f => 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/edit?gid=' + SHEET_GID + '#gid=' + SHEET_GID + '&range=A' + f;
+const sufijo = (sku, padre) => padre && sku.startsWith(padre + '-') ? sku.slice(padre.length + 1) : sku.split('-').slice(1).join('-');
+const clave = s => norm(s).replace(/[^a-z0-9]/g,'').replace(/^0+/,'');
+
+/* ------------------------------------------------------------
+   LAS REVISIONES. nivel: 'warn' (revisar) | 'info' (informativo). Si no hay casos, sale «Todo bien».
+   items: [{f: fila, sku, nombre, det}]
+   ------------------------------------------------------------ */
+function construirChecks(filas, colores){
+  const it = (r, det) => ({f:r.fila, sku:r.sku, nombre:r.nombre, det});
+  const variantes = filas.filter(r => r.variante);
+  const padresSku = new Set(filas.filter(r => !r.variante).map(r => r.sku));
+  const cuenta = new Map(); filas.forEach(r => cuenta.set(r.sku, (cuenta.get(r.sku)||0) + 1));
+  const nombres = new Map(); filas.forEach(r => { const k = norm(r.nombre); if(k) (nombres.get(k) || nombres.set(k,[]).get(k)).push(r); });
+  const skus = new Set(filas.map(r => r.sku));
+
+  return [
+    { id:'sinfoto', nivel:'warn', titulo:'Visibles en el catálogo pero sin foto',
+      desc:'Se muestran con el logo en lugar de la foto.',
+      como:'Sube la foto en la app de fotos, o desmarca «Visible en catálogo» hasta tenerla.',
+      items: filas.filter(r => r.visible && !r.foto1).map(r => it(r,'Visible = Sí, sin «Enlace foto 1»')) },
+    { id:'incoherente-foto', nivel:'warn', titulo:'«Foto» y los enlaces no coinciden',
+      desc:'La columna «Foto» dice una cosa y los enlaces dicen otra.',
+      como:'Casi siempre es un descuido manual en las columnas de fotos. Revisa que la app de fotos la haya escrito bien.',
+      items: filas.filter(r => (r.foto === 'si') !== !!r.foto1).map(r => it(r, r.foto === 'si' ? 'Foto = Sí pero sin enlace' : 'Tiene enlace pero «Foto» no dice Sí')) },
+    { id:'precio0', nivel:'warn', titulo:'Precio de venta 1 en cero o vacío',
+      desc:'El producto saldría sin precio o con precio 0.',
+      como:'Corrige el precio en el Sheet (o actualízalo desde Siigo).',
+      items: filas.filter(r => r.visible && r.p1 === 0).map(r => it(r,'Precio 1 = ' + (r.p1txt || 'vacío'))) },
+    { id:'sku-repetido', nivel:'warn', titulo:'Códigos SKU repetidos o vacíos',
+      desc:'Dos filas con el mismo SKU se pisan entre sí (fotos, colores, carrito).',
+      como:'Cada fila debe tener un SKU único. Corrige o elimina la fila sobrante.',
+      items: filas.filter(r => !r.sku || cuenta.get(r.sku) > 1).map(r => it(r, r.sku ? 'SKU repetido ' + cuenta.get(r.sku) + ' veces' : 'Sin SKU')) },
+    { id:'color-falta', nivel:'warn', titulo:'Variantes de color sin círculo de color',
+      desc:'Son semipermanentes, acrílicos o geles visibles que no están en colores.json.',
+      como:'Súbeles foto y color (más adelante, desde el panel). No incluye decoración, pestañas, puntas ni aceites: esos no llevan color.',
+      items: variantes.filter(r => r.visible && CATEGORIAS_DE_COLOR.includes(norm(r.categoria)) && !colores[r.sku]).map(r => it(r, r.categoria)) },
+    { id:'sku-variante', nivel:'warn', titulo:'El SKU no coincide con la columna Variante',
+      desc:'Ejemplo: SKU «ACRI028-AC13» con Variante «AC130». Puede ser un error de digitación.',
+      como:'Ojo: no cambies el SKU de una fila que ya tiene fotos; renombra las fotos con ayuda de Leo. Si solo es la Variante, corrígela. No cuenta 10 vs 010.',
+      items: variantes.filter(r => clave(sufijo(r.sku, r.padre)) !== clave(r.variante)).map(r => it(r, 'SKU termina en «' + sufijo(r.sku, r.padre) + '» · Variante «' + r.variante + '»')) },
+    { id:'precio2', nivel:'warn', titulo:'Precio de venta 2 mayor que el precio 1',
+      desc:'Normalmente el precio 2 es menor o igual. Puede ser un error o un precio sin actualizar.',
+      como:'Confirma con Cindy cuál es el correcto y corrige.',
+      items: filas.filter(r => r.p2 && r.p2 > r.p1).map(r => it(r, 'Precio 1: $' + r.p1.toLocaleString('es-CO') + ' · Precio 2: $' + r.p2.toLocaleString('es-CO'))) },
+    { id:'nombre-repetido', nivel:'info', titulo:'Nombres repetidos',
+      desc:'Dos productos con el mismo nombre pueden confundir al cliente. A veces es correcto.',
+      como:'Si son el mismo producto, une o elimina uno. Si son distintos, agrega algo que los diferencie.',
+      items: [...nombres.values()].filter(a => a.length > 1).flat().map(r => it(r,'Nombre repetido')) },
+    { id:'sin-padre', nivel:'info', titulo:'Productos con variantes pero sin fila «padre»',
+      desc:'El catálogo los muestra igual, pero el nombre y el precio salen de la primera variante.',
+      como:'Informativo. Cuando exista el panel se creará la fila padre sola; no hace falta tocar nada ahora.',
+      items: (() => { const vistos = new Set(), out = [];
+        variantes.forEach(r => { if(r.padre && !padresSku.has(r.padre) && !vistos.has(r.padre)){ vistos.add(r.padre);
+          out.push({f:r.fila, sku:r.padre, nombre:r.nombre, det: variantes.filter(v => v.padre === r.padre).length + ' variantes'}); } });
+        return out; })() },
+    { id:'color-huerfano', nivel:'info', titulo:'Colores guardados de SKU que ya no existen',
+      desc:'Hay colores en colores.json cuyo SKU no está en el Sheet (se borró o cambió de código).',
+      como:'Informativo: no se ve en el catálogo. Se limpia al revisar colores.json.',
+      items: Object.keys(colores).filter(k => !skus.has(k)).map(k => ({f:0, sku:k, nombre:'', det:'Está en colores.json, no en el Sheet'})) }
+  ];
+}
+
+/* ------------------------------ pantalla ------------------------------ */
+const estado = {checks:[], abiertos:new Set(), mostrar:{}, filtro:{}};
+const $ = id => document.getElementById(id);
+const ICO_CHEV = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+const TXT_NIVEL = {ok:'Todo bien', warn:'Revisar', info:'Informativo'};
+
+function pintarResumen(filas){
+  const vis = filas.filter(r => r.visible).length, vars = filas.filter(r => r.variante).length;
+  const aRevisar = estado.checks.filter(c => c.nivel === 'warn' && c.items.length).length;
+  $('stats').innerHTML = [
+    [filas.length.toLocaleString('es-CO'), 'Filas en el Sheet'], [vis.toLocaleString('es-CO'), 'Visibles'],
+    [vars.toLocaleString('es-CO'), 'Variantes'], [aRevisar, 'Revisiones con casos']
+  ].map(([n,t]) => '<div class="stat"><b>' + n + '</b><span>' + t + '</span></div>').join('');
+}
+
+function filasHTML(c){
+  const q = norm(estado.filtro[c.id] || '');
+  const lista = q ? c.items.filter(i => norm(i.sku + ' ' + i.nombre + ' ' + i.det).includes(q)) : c.items;
+  const n = estado.mostrar[c.id] || PAGE, corte = lista.slice(0, n);
+  if(!lista.length) return '<p class="empty">Ningún resultado con ese filtro.</p>';
+  return '<table><thead><tr><th>SKU</th><th>Nombre</th><th>Detalle</th><th></th></tr></thead><tbody>' +
+    corte.map(i => '<tr><td class="sku">' + esc(i.sku) + '</td><td>' + esc(i.nombre) + '</td><td class="det">' + esc(i.det) + '</td><td>' +
+      (i.f ? '<a class="go" target="_blank" rel="noopener" href="' + urlFila(i.f) + '">Abrir en el Sheet (fila ' + i.f + ')</a>' : '') + '</td></tr>').join('') +
+    '</tbody></table>' +
+    (lista.length > n ? '<button class="btn more mini" type="button" data-mas="' + c.id + '">Ver más (' + (lista.length - n) + ' restantes)</button>' : '');
+}
+
+function pintar(){
+  $('checks').innerHTML = estado.checks.map(c => {
+    const nv = c.items.length ? c.nivel : 'ok', abierto = estado.abiertos.has(c.id) && c.items.length;
+    return '<section class="card' + (abierto ? ' open' : '') + '" data-id="' + c.id + '">' +
+      '<button class="sum" type="button" data-abrir="' + c.id + '" aria-expanded="' + !!abierto + '"' + (c.items.length ? '' : ' aria-disabled="true"') + '>' +
+        '<span class="txt"><span class="ttl">' + esc(c.titulo) + '</span><span class="desc">' + esc(c.items.length ? c.desc : 'Sin casos. ' + c.desc) + '</span></span>' +
+        '<span class="chip ' + nv + '" title="' + TXT_NIVEL[nv] + '">' + (c.items.length ? c.items.length : '✓') + '</span>' + (c.items.length ? ICO_CHEV : '') +
+      '</button>' +
+      (c.items.length ? '<div class="body"><div><div class="inner"><p class="how"><b>Qué hacer:</b> ' + esc(c.como) + '</p>' +
+        '<div class="tools"><label class="search"><input type="search" placeholder="Buscar por SKU o nombre" aria-label="Buscar en esta revisión" data-filtro="' + c.id + '" value="' + esc(estado.filtro[c.id] || '') + '"></label>' +
+        '<button class="btn mini" type="button" data-copiar="' + c.id + '">Copiar SKU</button></div>' +
+        '<div data-lista="' + c.id + '">' + (abierto ? filasHTML(c) : '') + '</div></div></div></div>' : '') +
+    '</section>';
+  }).join('');
+}
+
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-abrir]');
+  if(a){ const id = a.dataset.abrir, c = estado.checks.find(x => x.id === id);
+    if(!c || !c.items.length) return;
+    estado.abiertos.has(id) ? estado.abiertos.delete(id) : estado.abiertos.add(id);
+    const card = a.closest('.card'); card.classList.toggle('open', estado.abiertos.has(id));
+    a.setAttribute('aria-expanded', estado.abiertos.has(id));
+    const l = card.querySelector('[data-lista]'); if(estado.abiertos.has(id) && !l.innerHTML) l.innerHTML = filasHTML(c);
+    return; }
+  const m = e.target.closest('[data-mas]');
+  if(m){ const id = m.dataset.mas, c = estado.checks.find(x => x.id === id);
+    estado.mostrar[id] = (estado.mostrar[id] || PAGE) + PAGE; document.querySelector('[data-lista="' + id + '"]').innerHTML = filasHTML(c); return; }
+  const k = e.target.closest('[data-copiar]');
+  if(k){ const c = estado.checks.find(x => x.id === k.dataset.copiar);
+    const q = norm(estado.filtro[c.id] || ''), l = q ? c.items.filter(i => norm(i.sku + ' ' + i.nombre + ' ' + i.det).includes(q)) : c.items;
+    const t = [...new Set(l.map(i => i.sku))].join('\n');
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { k.textContent = '¡Copiado!'; }).catch(() => { k.textContent = 'No se pudo copiar'; });
+    setTimeout(() => { k.textContent = 'Copiar SKU'; }, 1600); }
+});
+document.addEventListener('input', e => {
+  const i = e.target.closest('[data-filtro]'); if(!i) return;
+  const id = i.dataset.filtro, c = estado.checks.find(x => x.id === id);
+  estado.filtro[id] = i.value; estado.mostrar[id] = PAGE; document.querySelector('[data-lista="' + id + '"]').innerHTML = filasHTML(c);
+});
+
+async function cargar(){
+  const btn = $('btnAct'); btn.disabled = true; btn.classList.add('spin'); $('err').style.display = 'none';
+  try{
+    const [rs, rc] = await Promise.all([ fetch(CSV_URL, {cache:'no-store'}), fetch('colores.json', {cache:'no-store'}).catch(() => null) ]);
+    if(!rs.ok) throw new Error('Google respondió ' + rs.status + ' al leer el Sheet.');
+    const filas = leerFilas(await rs.text());
+    let colores = {}; try{ colores = (await rc.json()).colores || {}; }catch{}
+    estado.checks = construirChecks(filas, colores);
+    pintarResumen(filas); pintar();
+    $('cuando').textContent = 'Datos leídos el ' + new Date().toLocaleDateString('es-CO',{day:'numeric',month:'long'}) + ' a las ' + new Date().toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'});
+  }catch(err){
+    $('err').textContent = 'No se pudo cargar la revisión: ' + err.message; $('err').style.display = 'block';
+    $('cuando').textContent = 'Sin datos'; $('checks').innerHTML = '';
+  }finally{ btn.disabled = false; btn.classList.remove('spin'); }
+}
+$('btnAct').addEventListener('click', cargar);
+cargar();
+</script>
+</body>
+</html>
