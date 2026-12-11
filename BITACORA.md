@@ -289,3 +289,9 @@ El dueño pidió editar las fotos de una carpeta de prueba (12 frascos de gel "S
 - Estado de R2 (wrangler): `catalogo-fotos-prod` 7.176 objetos / 2,13 GB; `catalogo-fotos-prod-backup` 4.399 / 3,37 GB (espejo solo-agregar hecho por la app). Quedan ~2.000 objetos en prod sin explicar (probable `trash/`, claves viejas, `estado/`); no se pudieron listar porque `/admin/*` exige otra sesión de Access.
 - La carpeta del respaldo está en el MISMO disco que el repo: sigue pendiente la **segunda copia en otro lugar físico** (decisión de Leo).
 - Aviso de cuenta: la cuenta de Cloudflare tiene buckets de OTROS proyectos (palacio-pms, vive-travel, ps360…); no se tocan.
+
+## Registro 2026-12-11 — Respaldo de fotos, paso 2 (segunda copia en el disco grande)
+- Decisión de Leo: NO Drive; guardar todo lo descargable en el disco grande. Equipo con UN solo SSD (nvme0n1): partición grande `/mnt/4E5AFC695AFC4EE9` (407 GB, ~102 GB libres) y partición pequeña `/` (67 GB, 94 % llena).
+- Segunda copia: `compartido_pc_portatil/copias_de_seguridad/fotos_catalogo_2026-12-11.tar` (412 MB) + `.tar.sha256`. Verificado foto por foto contra el MANIFIESTO: 1.504 correctas, 0 distintas, 0 faltantes.
+- Limitación honesta: ambas copias están en el mismo disco físico (protegen de borrados/errores de carpeta, no de falla del SSD). Mitigación existente: R2 + `catalogo-fotos-prod-backup` (nube, misma cuenta). Pendiente opcional: disco/USB externo.
+- Regla de trabajo: descargas grandes al disco grande, no a `/` (ver memoria `feedback-descargas-disco-grande`).
