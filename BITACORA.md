@@ -271,3 +271,7 @@ El dueño pidió editar las fotos de una carpeta de prueba (12 frascos de gel "S
 - Variantes sin color: **5** (3 reales: GEL003-SJ73/75/76 poly gel; `ACRI028-01` y `SEMI021-01` parecen filas genéricas/promoción, no colores).
 - Padres sin fila propia: 24 (informativo).
 - Las cifras antiguas (71/56/7/2/28) venían de otro método de conteo; estas son exactas y solo sobre lo visible.
+
+## Registro 2026-12-10 (noche) — Colores de 3 poly gel + propuesta de tablero
+- `colores.json`: +3 entradas (GEL003-SJ73 dorado `#B39B55`, SJ75 fucsia `#A52A6C`, SJ76 rojo `#A8202B`, los 3 `fx:glitter`). Etiquetas de las fotos: Golden/Fushia/Red Sparkle. Tono ajustado a la familia existente (GELMY010-01/-05/-06) porque el valor medido salía oscuro y SJ75/SJ76 casi idénticos. Verificado: 0 colores existentes cambiados. Desplegado SOLO a `prueba`; commit local en `main`, **sin push ni producción hasta OK de Leo**.
+- Tablero de métricas: se presentaron 3 diseños (A resumen, B embudo, C alertas). Pendiente elección de Leo.
