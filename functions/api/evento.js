@@ -2,7 +2,7 @@
 // Registra eventos ANÓNIMOS de uso del catálogo (qué se ve, se agrega al carrito y se pide) para el panel de métricas.
 // No guarda IP, cookies, nombre ni la ciudad escrita por el cliente. Solo SKU, cantidades, texto buscado y la ciudad
 // aproximada que calcula Cloudflare. Si la base no está enlazada (p. ej. en producción todavía) responde 204 y no hace nada.
-const TIPOS = new Set(['visita', 'ficha', 'grupo', 'carrito_add', 'carrito_quitar', 'checkout', 'pedido', 'pedido_linea', 'busqueda']);
+const TIPOS = new Set(['visita', 'ficha', 'ficha_agotado', 'grupo', 'carrito_add', 'carrito_quitar', 'checkout', 'pedido', 'pedido_linea', 'busqueda']);
 const HOSTS_OK = /^(catalogo\.supremenails\.co|([a-z0-9-]+\.)?catalogo-supremenails\.pages\.dev|localhost(:\d+)?)$/;
 const SKU_OK = /^[A-Za-z0-9._\-]{1,40}$/;
 const MAX_EVENTOS = 25;          // por envío
@@ -40,7 +40,7 @@ export async function onRequestPost({ request, env }) {
   for (const e of lista) {
     if (!e || !TIPOS.has(e.t)) continue;
     const sku = e.sku && SKU_OK.test(e.sku) ? e.sku : null;
-    if (['ficha', 'grupo', 'carrito_add', 'carrito_quitar', 'pedido_linea'].includes(e.t) && !sku) continue;
+    if (['ficha', 'ficha_agotado', 'grupo', 'carrito_add', 'carrito_quitar', 'pedido_linea'].includes(e.t) && !sku) continue;
     const ped = e.ped && /^[A-Za-z0-9]{6,24}$/.test(e.ped) ? e.ped : null;
     if ((e.t === 'pedido' || e.t === 'pedido_linea') && !ped) continue;
     filas.push(db.prepare('INSERT INTO eventos (ts, dia, host, sid, tipo, sku, cant, q, ped, total, ciudad, disp) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12)')
