@@ -81,3 +81,16 @@ Leyenda: ✅ en el prototipo `prototipo-panel.html` · 🔶 parcial/simulado · 
 ## Estado del prototipo v2 (2026-12-10 noche)
 Cubierto en `prototipo-panel.html` (datos de mentira): selección de sesión (categorías múltiples, búsqueda, rango, marcar/quitar visibles, casilla 🚫 + confirmación masiva, barra «Iniciar sesión», lista de la sesión con saltar/quitar/terminar), captura (cola «N de M», cantidad por producto ± y global, puntos, número opcional → `/0.jpg`, aviso de reemplazo por número repetido, máximo 8, cámara/ejemplo, avance automático, no disponible con confirmación, «No fotografiar» bloquea, volver a la cola, fotos guardadas con eliminar), cola de subida simulada (progreso, sin conexión → espera/reintento, marcar error, descartar), Buscar, Galería (chips, solo incompletos, selección con Shift, ZIP simulado, detalle con ◀▶ orden, 🔁 sustituir, eliminar con confirmación, ⬇ original, agregar foto, eliminar todas), **segunda pasada de color** (una por una con color sugerido + lupa + acabados + «No lleva color» + «Dejar para después»; cuadrícula de confirmación masiva) y cambio de color desde la galería. Deshacer (12 pasos) e Historial.
 **No probado:** cámara real del teléfono, subida real, varios teléfonos a la vez, rendimiento con 1.800 productos.
+
+---
+## Decisiones de Leo (2026-12-10 noche) — respuestas a las preguntas abiertas
+- **Quién fotografía:** Super y Admin. **General NO** (solo ve la galería).
+- **Tamaño de sesión:** hasta ~200 fotos en un día, de varios productos, variantes y categorías a la vez.
+- **Qué se fotografía lo decide Super** («No fotografiar» y selección de la sesión). Admin captura la cantidad de fotos que necesite por producto (a confirmar si se mantiene el tope de 8 por producto).
+- **Identificación de la foto:** como en la app actual, la foto se guarda con el **SKU viejo** (código padre + variante, tal cual está en la columna SKU del Sheet): `SKU/N.jpg`.
+
+## Diseño de identificación (propuesta, para el panel real)
+- La **llave de la foto es el SKU completo tal como está en el Sheet** (no se arma sumando padre + variante: hoy hay ~71 filas donde SKU ≠ Variante, p. ej. ACRI028-AC13 / AC130; sumar podría dar un código distinto). El prototipo solo lo muestra: «Se guardará como SKU/N.jpg».
+- En el panel real cada variante tendrá además un **ID interno que nunca cambia**; el SKU es único y se valida al crear (sin repetidos; el código nuevo se genera solo). Cada foto guarda su ruta, así si algún día se corrige un SKU no se pierden fotos.
+- Compatibilidad: las ~1.800 fotos actuales (`SKU/N.jpg` en R2) siguen sirviendo igual; el catálogo y la importación a Shopify se enlazan por SKU.
+- Para 200 fotos: la cola de subida debe guardar las fotos en el teléfono (IndexedDB) reducidas antes de subir, reintentar sola y sobrevivir a recargar la página. El prototipo ya muestra «X de Y fotos» de la sesión.
