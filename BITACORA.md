@@ -226,3 +226,6 @@ El dueño pidió editar las fotos de una carpeta de prueba (12 frascos de gel "S
 - **Verificado en `prueba`:** visita, búsqueda (con 0 y con 327 resultados), ficha, carrito, checkout y pedido (+línea) llegaron a la base con los valores correctos; sin origen / origen ajeno / bot → 204 y 0 filas. Filas de prueba borradas.
 - **PRODUCCIÓN: NO desplegado.** Para activarlo: agregar `[[env.production.d1_databases]]` al `wrangler.toml` y desplegar a `main` con OK de Leo (desplegar con explícita lista de archivos, sin `revision.html`/`prototipo-panel.html`). Desde ese día empieza la historia real de métricas.
 - **Falta:** panel de métricas (lectura de esta tabla), agregación diaria, y decidir con Leo el diseño de los tableros.
+
+## Registro 2026-12-10 (noche) — Auditoría completa
+- Ver `AUDITORIA_2026-12-10.md`. Lo más importante: producción NO sale de `main` (idéntica a `feat/copias-web-activar`); riesgo de regresión si se despliega desde `main`. Nuevo `tools/desplegar.sh` (lista explícita, bloquea internos en producción, exige `--confirmo`). Medición real: el color sugerido acierta ~73 % en lisos y ~41–56 % en glitter → la cuadrícula del prototipo ya no pre-aprueba. 163 fotos huérfanas en R2; respaldo de fotos con una sola copia; confirmar 2FA.
