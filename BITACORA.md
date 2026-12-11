@@ -191,3 +191,11 @@ El dueño pidió editar las fotos de una carpeta de prueba (12 frascos de gel "S
 - **Verificado:** sin sesión `/revision`, `/`, `/health`, `/api/*`, `/admin/*` → 302; `/fotos/*` y `/miniatura/*` → 200. Con sesión: `/revision` carga (1.975 filas, 3 revisiones con casos), `/health` ok, la app de fotos abre normal (1841 productos, 365 pendientes). Catálogo: 12/12 fotos probadas cargan.
 - **Cambio de código:** solo ruta nueva `GET /revision` + `src/revisionHtml.ts` (generado desde `revision.html`). Crons sin cambios.
 - **Cómo actualizar la página en el futuro:** editar `revision.html` en el repo del catálogo, regenerar `revisionHtml.ts` (JSON.stringify del HTML) y desplegar la app de fotos (`--env staging`, probar, luego `--env production`).
+
+## Registro 2026-12-10 (noche) — Prototipo clicable del panel (Fase 0, paso 4)
+- **Archivo:** `prototipo-panel.html` (rama `feat/panel-maqueta`, subida a GitHub). Datos de mentira, no guarda nada. Vista previa: `https://prueba.catalogo-supremenails.pages.dev/prototipo-panel` (NO está en producción; `noindex`).
+- **Qué prueba:** lista de productos con filtros (sin foto / sin color) → producto con sus variantes → «Nueva variante» (código automático) → foto (cámara, galería o ejemplo) → **selector de color tocando la foto** (lupa, mediana de zona para ignorar brillos, sugerencia automática, acabados Liso/Brillo/Ojo de gato/Dos tonos/Aurora/Perlado/Metálico) → guardar con **Deshacer** e **Historial**. Los círculos usan el mismo CSS del catálogo.
+- **Roles en el prototipo:** Super / Admin / General (General solo ve interruptores Visible y Disponible).
+- **Verificado:** flujo completo por script sin errores; General sin botones de edición. NO probado: cámara real del celular, ni con el equipo.
+- **Aún no incluye:** precios desde el Excel de Siigo (siguiente maqueta), eliminar con papelera visible, login.
+- **Decisiones a recoger del equipo:** ¿el tap-en-la-foto es cómodo con una mano?, ¿entienden «Visible» vs «Disponible»?, ¿el código automático estorba?, ¿qué más hacen a diario que falte?
