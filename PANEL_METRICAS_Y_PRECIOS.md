@@ -3,7 +3,7 @@
 ## 1. Métricas en el panel
 **Pedido de Leo:** Super y Admin ven qué se mueve en el catálogo; General ve algo más limitado. Ejemplos: producto más agregado al carrito, variantes más agregadas, lo más pedido, y «otras cosas importantes que se deban medir».
 
-### Hecho clave: hoy NO se registra nada
+### Hecho clave: hasta 2026-12-10 NO se registraba nada (desde 2026-12-11 hay registro en la vista previa; producción pendiente de OK)
 El catálogo es una página estática; el pedido sale por WhatsApp y no deja huella en ningún sistema. Esos datos **no existen todavía** y no se pueden reconstruir hacia atrás. Cada semana sin registrar es historia perdida → conviene **empezar a registrar eventos antes de que el panel esté terminado** (el panel solo los mostrará después).
 
 ### Qué se registraría (eventos anónimos, sin cookies ni IP, sin datos personales)
