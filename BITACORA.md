@@ -177,3 +177,11 @@ El dueño pidió editar las fotos de una carpeta de prueba (12 frascos de gel "S
 - **Verificado:** el CSV que lee el catálogo quedó idéntico antes y después; catálogo responde 200.
 - **Límite:** no evita un cambio masivo de SKU (columna B), que fue lo que rompió las fotos en noviembre; lo cubrirá el panel con registro de cambios y deshacer.
 - **Reversión:** Datos → Proteger hojas e intervalos → borrar cada protección.
+
+## Registro 2026-12-10 (noche) — Página de revisión del catálogo (`revision.html`), solo lectura
+- **Qué es:** página que lee el Sheet y `colores.json` en vivo y calcula 10 revisiones (sin foto, precio 0, SKU repetido, Foto vs enlaces, variantes de color sin círculo, SKU vs Variante, precio 2 > precio 1, nombres repetidos, padres sin fila, colores huérfanos). No escribe nada. Código: `revision.html` (rama `feat/pagina-revision`).
+- **Resultado de hoy:** 0 en las críticas; 7 variantes de color sin círculo; 71 SKU≠Variante; 56 precio 2 > precio 1; 2 filas de nombre repetido; 28 padres sin fila (informativo).
+- **Dónde vive (decisión):** `supremenails.co` tiene el DNS en Namecheap, **no en Cloudflare**, por lo que Access no puede proteger `catalogo.supremenails.co/revision`. Se aloja en la **app de fotos** (ruta `/revision`), que ya está detrás de Access. NO se publica en el catálogo público.
+- **App de fotos:** archivo nuevo `src/revisionHtml.ts` (GENERADO desde `revision.html`, no editar a mano) + ruta `GET /revision` en `src/index.ts`. Copia de seguridad previa en el scratchpad de la sesión (`respaldo-app-fotos-2026-12-10`).
+- **Estado:** desplegado y verificado en STAGING (pide sesión; con sesión carga bien). PRODUCCIÓN pendiente de OK; versión actual de producción (punto de retorno): `99379023-1868-406f-a0d7-6940721f6ee9` (21-oct-2026).
+- **Vista previa del catálogo:** `prueba.catalogo-supremenails.pages.dev` quedó con `revision.html` incluido (es pública, igual que toda la vista previa; los datos ya son públicos vía el Sheet). No incluir `revision.html` en los despliegues de producción del catálogo.
