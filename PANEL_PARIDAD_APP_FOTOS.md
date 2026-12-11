@@ -94,3 +94,7 @@ Cubierto en `prototipo-panel.html` (datos de mentira): selección de sesión (ca
 - En el panel real cada variante tendrá además un **ID interno que nunca cambia**; el SKU es único y se valida al crear (sin repetidos; el código nuevo se genera solo). Cada foto guarda su ruta, así si algún día se corrige un SKU no se pierden fotos.
 - Compatibilidad: las ~1.800 fotos actuales (`SKU/N.jpg` en R2) siguen sirviendo igual; el catálogo y la importación a Shopify se enlazan por SKU.
 - Para 200 fotos: la cola de subida debe guardar las fotos en el teléfono (IndexedDB) reducidas antes de subir, reintentar sola y sobrevivir a recargar la página. El prototipo ya muestra «X de Y fotos» de la sesión.
+
+### Confirmado por Leo (2026-12-10)
+- Tope de **8 fotos por producto**: se mantiene (rara vez pasan de 1–2).
+- **No hay exportación a Shopify en el panel**: Leo sube las fotos a Shopify a mano. Solo importa el catálogo web.

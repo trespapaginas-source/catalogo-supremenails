@@ -212,3 +212,5 @@ El dueño pidió editar las fotos de una carpeta de prueba (12 frascos de gel "S
 ## Decisiones de Leo 2026-12-10 — sesiones de captura
 - Fotografían **Super y Admin**; **General no**. Sesiones de hasta ~200 fotos al día, multi-producto y multi-categoría. **Super decide qué se fotografía** («No fotografiar»); Admin captura las fotos que haga falta (tope por producto por confirmar: hoy 8).
 - La foto se guarda con el **SKU completo del Sheet** (`SKU/N.jpg`), no armado como padre+variante (hay ~71 casos SKU≠Variante). Panel real: ID interno inmutable + SKU único validado; cada foto guarda su ruta. Prototipo v2 muestra «Se guardará como…», avance «X de Y fotos» y el interruptor «Se fotografía» solo para Super.
+
+- Confirmado 2026-12-10: tope 8 fotos/producto se mantiene; sin exportación a Shopify (Leo la sube a mano). Solo catálogo web.
