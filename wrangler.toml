@@ -4,8 +4,14 @@ compatibility_date = "2026-10-01"
 pages_build_output_dir = "."
 
 # Base de datos de eventos: por ahora SOLO en las vistas previas (rama «prueba»).
-# Producción se agrega con OK de Leo, después de probar.
+# Producción: ver más abajo.
 [[env.preview.d1_databases]]
+binding = "DB"
+database_name = "supreme-catalogo-eventos"
+database_id = "3ca252fb-ed7d-490b-b8f8-c24cfb9719ae"
+
+# Producción: activado el 2026-12-10 con OK de Leo (registro anónimo de uso).
+[[env.production.d1_databases]]
 binding = "DB"
 database_name = "supreme-catalogo-eventos"
 database_id = "3ca252fb-ed7d-490b-b8f8-c24cfb9719ae"
