@@ -256,3 +256,9 @@ El dueño pidió editar las fotos de una carpeta de prueba (12 frascos de gel "S
 - **Verificado:** móvil (390 px) y escritorio; producto simple, variante, grupo completo, grupo parcial, orden, carrito que se agota, pedido sin agotados, intento forzado. Pendiente: probar con la columna real en el Sheet y en iPhone.
 - **Sheet (2026-12-10 noche, hecho por Claude a pedido de Leo):** encabezado W7 renombrado «Columna 1» → **«Agotado»** en BASE PRODUCTOS SUPREME NAILS (hoja del catálogo, gid 1138861653). Verificado comparando el CSV exportado antes/después: 1 sola celda distinta de 1.982 filas. La columna está vacía (todo disponible); el catálogo vigente en producción la ignora. No se marcó ningún producto real como agotado (Leo decide cuáles). `feat/agotado` NO se fusiona a `main` hasta el OK de producción, para que `main` siga = producción.
 - **Prueba con datos reales (2026-12-10 noche, autorizada por Leo):** se escribió «Sí» en Agotado de SEMI004 (fila 1175) → la vista previa lo tomó sola del Sheet (sello, sin carrito, sin `?agotados=`). Luego se borró; verificado que el Sheet quedó idéntico (0 diferencias). Producción no leyó el dato (no tiene el código). Pendiente: OK de Leo para producción.
+
+## Registro 2026-12-10 (noche) — «Agotado» EN PRODUCCIÓN (OK de Leo tras revisarlo él en vista previa/iPhone)
+- `feat/agotado` fusionada a `main` (fast-forward, 300d5ab) y desplegada con `tools/desplegar.sh produccion --confirmo`. Producción = main.
+- Verificado en catalogo.supremenails.co: código nuevo presente; `?agotados=` se ignora en producción; `/api/evento` responde 204.
+- Uso: escribir «Sí» en la columna **Agotado** del Sheet (fila del producto); vacío = disponible. Hoy no hay ningún producto agotado marcado.
+- Pendiente: el panel futuro escribirá esa columna con el interruptor «Disponible»; comprobar en las métricas el evento `ficha_agotado` cuando haya datos.
