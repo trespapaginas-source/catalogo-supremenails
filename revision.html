@@ -109,6 +109,8 @@ const CSV_URL   = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/expor
 /* Categorías cuyas variantes SON colores (llevan círculo en la ficha). Decoración, pestañas, puntas, aceites, pinceles… no. */
 const CATEGORIAS_DE_COLOR = ['semipermanentes','acrilicos','gel'];
 const PAGE = 50;
+/* colores.json: junto a esta página si vive en el catálogo o en local; si vive en otro sitio (app de fotos), el del catálogo público */
+const COLORES_URL = /(^|\.)catalogo-supremenails\.pages\.dev$|^catalogo\.supremenails\.co$|^localhost$|^127\.0\.0\.1$/.test(location.hostname) ? 'colores.json' : 'https://catalogo.supremenails.co/colores.json';
 
 const norm = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,' ').trim();
 const esc  = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -293,7 +295,7 @@ document.addEventListener('input', e => {
 async function cargar(){
   const btn = $('btnAct'); btn.disabled = true; btn.classList.add('spin'); $('err').style.display = 'none';
   try{
-    const [rs, rc] = await Promise.all([ fetch(CSV_URL, {cache:'no-store'}), fetch('colores.json', {cache:'no-store'}).catch(() => null) ]);
+    const [rs, rc] = await Promise.all([ fetch(CSV_URL, {cache:'no-store'}), fetch(COLORES_URL, {cache:'no-store'}).catch(() => null) ]);
     if(!rs.ok) throw new Error('Google respondió ' + rs.status + ' al leer el Sheet.');
     const filas = leerFilas(await rs.text());
     let colores = {}; try{ colores = (await rc.json()).colores || {}; }catch{}
