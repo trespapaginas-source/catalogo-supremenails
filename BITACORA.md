@@ -262,3 +262,12 @@ El dueño pidió editar las fotos de una carpeta de prueba (12 frascos de gel "S
 - Verificado en catalogo.supremenails.co: código nuevo presente; `?agotados=` se ignora en producción; `/api/evento` responde 204.
 - Uso: escribir «Sí» en la columna **Agotado** del Sheet (fila del producto); vacío = disponible. Hoy no hay ningún producto agotado marcado.
 - Pendiente: el panel futuro escribirá esa columna con el interruptor «Disponible»; comprobar en las métricas el evento `ficha_agotado` cuando haya datos.
+
+## Registro 2026-12-10 (noche) — Informe de calidad de datos del Sheet (solo lectura; NO se escribió nada)
+- Informe detallado: `AUDITORIA_DATOS_2026-12-10.csv` (197 filas: tipo, fila del Sheet, SKU, nombre, detalle, propuesta). Script reproducible en el scratchpad (`auditar.py`; lee el CSV exportado).
+- Sobre las 1.475 filas visibles: SKU repetido **0** · sin precio **0** · nombres repetidos **0** · sin enlace de foto **0**.
+- SKU≠padre-variante: **77 cosméticos** (ceros/guiones: p. ej. `ACET003-10` vs variante `010`) + **47 distintos** (DECOR041 gemas con código de proveedor en «Variante», DECOR131/132 `KN01`…). Sin acción: la foto usa el SKU completo y el catálogo no depende de eso.
+- **Precio 2 > Precio 1: 44 filas en 15 productos** (ACRI019 ×23, SEMI044 ×8, resto sueltos; diferencia mediana 6 %). El catálogo muestra SOLO «Precio de venta 1». Pendiente confirmar con Cindy.
+- Variantes sin color: **5** (3 reales: GEL003-SJ73/75/76 poly gel; `ACRI028-01` y `SEMI021-01` parecen filas genéricas/promoción, no colores).
+- Padres sin fila propia: 24 (informativo).
+- Las cifras antiguas (71/56/7/2/28) venían de otro método de conteo; estas son exactas y solo sobre lo visible.

@@ -1,0 +1,198 @@
+﻿Tipo,Fila en el Sheet,SKU,Nombre,Detalle,Propuesta
+SKU≠Variante (solo ceros/guiones),240,DECOR011-10,CONCHA DE NACAR 010,SKU DECOR011-10 · variante «010»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),260,DECOR015-10,LAMINA DE CONCHA DE NACAR #10,SKU DECOR015-10 · variante «010»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),305,DECOR041-KLE927,GEMA DE ROSTRO ENGOL KLE-927,SKU DECOR041-KLE927 · variante «KLE-927»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (distinto),306,DECOR041-01,GEMA DE ROSTRO ENGOL KLE-927 #1,SKU DECOR041-01 · variante «KLE-927-1» (esperado DECOR041-KLE-927-1),Revisar: ¿la variante o el SKU están mal escritos?
+SKU≠Variante (distinto),307,DECOR041-02,GEMA DE ROSTRO ENGOL GF-52090 #2,SKU DECOR041-02 · variante «GF-5209-2» (esperado DECOR041-GF-5209-2),Revisar: ¿la variante o el SKU están mal escritos?
+SKU≠Variante (distinto),308,DECOR041-03,GEMA DE ROSTRO ENGOL GF-5209 #3,SKU DECOR041-03 · variante «GF-5209-3» (esperado DECOR041-GF-5209-3),Revisar: ¿la variante o el SKU están mal escritos?
+SKU≠Variante (distinto),309,DECOR041-04,GEMA DE ROSTRO ENGOL GF-5209 #4,SKU DECOR041-04 · variante «GF-5209-4» (esperado DECOR041-GF-5209-4),Revisar: ¿la variante o el SKU están mal escritos?
+SKU≠Variante (distinto),310,DECOR041-05,GEMA DE ROSTRO ENGOL GF-5209 #5,SKU DECOR041-05 · variante «GF-5209-5» (esperado DECOR041-GF-5209-5),Revisar: ¿la variante o el SKU están mal escritos?
+SKU≠Variante (distinto),311,DECOR041-06,GEMA DE ROSTRO ENGOL GF-5209 #6,SKU DECOR041-06 · variante «GF-5209-6» (esperado DECOR041-GF-5209-6),Revisar: ¿la variante o el SKU están mal escritos?
+SKU≠Variante (distinto),320,DECOR041-GF01,GEMA DE ROSTRO ENGOL GPF-4085 #1,SKU DECOR041-GF01 · variante «GF-4085-1» (esperado DECOR041-GF-4085-1),Revisar: ¿la variante o el SKU están mal escritos?
+SKU≠Variante (distinto),321,DECOR041-GF02,GEMA DE ROSTRO ENGOL GPF-4085 #2,SKU DECOR041-GF02 · variante «GF-4085-2» (esperado DECOR041-GF-4085-2),Revisar: ¿la variante o el SKU están mal escritos?
+SKU≠Variante (distinto),322,DECOR041-GF03,GEMA DE ROSTRO ENGOL GPF-4085 #3,SKU DECOR041-GF03 · variante «GF-4085-3» (esperado DECOR041-GF-4085-3),Revisar: ¿la variante o el SKU están mal escritos?
+SKU≠Variante (distinto),409,DECOR131-KN01,CAJITA DE LAZOS SURTIDOS KN-1081 KN01,SKU DECOR131-KN01 · variante «01» (esperado DECOR131-01),Revisar: ¿la variante o el SKU están mal escritos?
+SKU≠Variante (distinto),411,DECOR131-KN03,CAJITA DE LAZOS SURTIDOS KN-1081 KN03,SKU DECOR131-KN03 · variante «03» (esperado DECOR131-03),Revisar: ¿la variante o el SKU están mal escritos?
+SKU≠Variante (distinto),412,DECOR131-KN04,CAJITA DE LAZOS SURTIDOS KN-1081 KN04,SKU DECOR131-KN04 · variante «04» (esperado DECOR131-04),Revisar: ¿la variante o el SKU están mal escritos?
+SKU≠Variante (distinto),414,DECOR132-KN01,DECORACION MALAWY DE BOLSITA KN01,SKU DECOR132-KN01 · variante «01» (esperado DECOR132-01),Revisar: ¿la variante o el SKU están mal escritos?
+SKU≠Variante (distinto),415,DECOR132-KN02,DECORACION MALAWY DE BOLSITA KN02,SKU DECOR132-KN02 · variante «02» (esperado DECOR132-02),Revisar: ¿la variante o el SKU están mal escritos?
+SKU≠Variante (distinto),416,DECOR132-KN03,DECORACION MALAWY DE BOLSITA  KN03,SKU DECOR132-KN03 · variante «03» (esperado DECOR132-03),Revisar: ¿la variante o el SKU están mal escritos?
+SKU≠Variante (distinto),417,DECOR132-KN04,DECORACION MALAWY DE BOLSITA KN04,SKU DECOR132-KN04 · variante «04» (esperado DECOR132-04),Revisar: ¿la variante o el SKU están mal escritos?
+SKU≠Variante (distinto),418,DECOR132-KN05,DECORACION MALAWY DE BOLSITA KN05,SKU DECOR132-KN05 · variante «05» (esperado DECOR132-05),Revisar: ¿la variante o el SKU están mal escritos?
+SKU≠Variante (distinto),419,DECOR132-KN06,DECORACION MALAWY DE BOLSITA KN06,SKU DECOR132-KN06 · variante «06» (esperado DECOR132-06),Revisar: ¿la variante o el SKU están mal escritos?
+SKU≠Variante (distinto),420,DECOR132-KN07,DECORACION MALAWY DE BOLSITA KN07,SKU DECOR132-KN07 · variante «07» (esperado DECOR132-07),Revisar: ¿la variante o el SKU están mal escritos?
+SKU≠Variante (distinto),421,DECOR132-KN08,DECORACION MALAWY DE BOLSITA KN08,SKU DECOR132-KN08 · variante «08» (esperado DECOR132-08),Revisar: ¿la variante o el SKU están mal escritos?
+SKU≠Variante (distinto),422,DECOR132-KN09,DECORACION MALAWY DE BOLSITA KN09,SKU DECOR132-KN09 · variante «09» (esperado DECOR132-09),Revisar: ¿la variante o el SKU están mal escritos?
+SKU≠Variante (distinto),423,DECOR132-KN10,DECORACION MALAWY DE BOLSITA KN010,SKU DECOR132-KN10 · variante «10» (esperado DECOR132-10),Revisar: ¿la variante o el SKU están mal escritos?
+SKU≠Variante (distinto),424,DECOR132-KN11,DECORACION MALAWY DE BOLSITA KN011,SKU DECOR132-KN11 · variante «11» (esperado DECOR132-11),Revisar: ¿la variante o el SKU están mal escritos?
+SKU≠Variante (distinto),425,DECOR132-KN12,DECORACION MALAWY DE BOLSITA KN012,SKU DECOR132-KN12 · variante «12» (esperado DECOR132-12),Revisar: ¿la variante o el SKU están mal escritos?
+SKU≠Variante (distinto),426,DECOR132-KN13,DECORACION MALAWY DE BOLSITA KN013,SKU DECOR132-KN13 · variante «13» (esperado DECOR132-13),Revisar: ¿la variante o el SKU están mal escritos?
+SKU≠Variante (distinto),427,DECOR132-KN14,DECORACION MALAWY DE BOLSITA KN014,SKU DECOR132-KN14 · variante «14» (esperado DECOR132-14),Revisar: ¿la variante o el SKU están mal escritos?
+SKU≠Variante (distinto),428,DECOR132-KN15,DECORACION MALAWY DE BOLSITA KN015,SKU DECOR132-KN15 · variante «15» (esperado DECOR132-15),Revisar: ¿la variante o el SKU están mal escritos?
+SKU≠Variante (distinto),429,DECOR132-KN16,DECORACION MALAWY DE BOLSITA KN016,SKU DECOR132-KN16 · variante «16» (esperado DECOR132-16),Revisar: ¿la variante o el SKU están mal escritos?
+SKU≠Variante (distinto),430,DECOR132-KN17,DECORACION MALAWY DE BOLSITA KN017,SKU DECOR132-KN17 · variante «17» (esperado DECOR132-17),Revisar: ¿la variante o el SKU están mal escritos?
+SKU≠Variante (distinto),431,DECOR132-KN18,DECORACION MALAWY DE BOLSITA KN018,SKU DECOR132-KN18 · variante «18» (esperado DECOR132-18),Revisar: ¿la variante o el SKU están mal escritos?
+SKU≠Variante (distinto),432,DECOR132-KN19,DECORACION MALAWY DE BOLSITA KN019,SKU DECOR132-KN19 · variante «19» (esperado DECOR132-19),Revisar: ¿la variante o el SKU están mal escritos?
+SKU≠Variante (distinto),433,DECOR132-KN20,DECORACION MALAWY DE BOLSITA KN020,SKU DECOR132-KN20 · variante «20» (esperado DECOR132-20),Revisar: ¿la variante o el SKU están mal escritos?
+SKU≠Variante (distinto),434,DECOR132-KN21,DECORACION MALAWY DE BOLSITA KN021,SKU DECOR132-KN21 · variante «21» (esperado DECOR132-21),Revisar: ¿la variante o el SKU están mal escritos?
+SKU≠Variante (distinto),435,DECOR132-KN22,DECORACION MALAWY DE BOLSITA KN022,SKU DECOR132-KN22 · variante «22» (esperado DECOR132-22),Revisar: ¿la variante o el SKU están mal escritos?
+SKU≠Variante (distinto),436,DECOR132-KN23,DECORACION MALAWY DE BOLSITA KN023,SKU DECOR132-KN23 · variante «23» (esperado DECOR132-23),Revisar: ¿la variante o el SKU están mal escritos?
+SKU≠Variante (distinto),482,DECOR133-KN01,DECORACION SURITDA KINAIL Y MALAWY DE CAJITA KN01,SKU DECOR133-KN01 · variante «01» (esperado DECOR133-01),Revisar: ¿la variante o el SKU están mal escritos?
+SKU≠Variante (distinto),483,DECOR133-KN02,DECORACION SURITDA KINAIL Y MALAWY DE CAJITA KN02,SKU DECOR133-KN02 · variante «02» (esperado DECOR133-02),Revisar: ¿la variante o el SKU están mal escritos?
+SKU≠Variante (distinto),484,DECOR133-KN03,DECORACION SURITDA KINAIL Y MALAWY DE CAJITA KN03,SKU DECOR133-KN03 · variante «03» (esperado DECOR133-03),Revisar: ¿la variante o el SKU están mal escritos?
+SKU≠Variante (distinto),485,DECOR133-KN04,DECORACION SURITDA KINAIL Y MALAWY DE CAJITA KN04,SKU DECOR133-KN04 · variante «04» (esperado DECOR133-04),Revisar: ¿la variante o el SKU están mal escritos?
+SKU≠Variante (distinto),486,DECOR133-KN05,DECORACION SURITDA KINAIL Y MALAWY DE CAJITA KN05,SKU DECOR133-KN05 · variante «05» (esperado DECOR133-05),Revisar: ¿la variante o el SKU están mal escritos?
+SKU≠Variante (distinto),487,DECOR133-KN06,DECORACION SURITDA KINAIL Y MALAWY DE CAJITA KN06,SKU DECOR133-KN06 · variante «06» (esperado DECOR133-06),Revisar: ¿la variante o el SKU están mal escritos?
+SKU≠Variante (distinto),488,DECOR133-KN07,DECORACION SURITDA KINAIL Y MALAWY DE CAJITA KN07,SKU DECOR133-KN07 · variante «07» (esperado DECOR133-07),Revisar: ¿la variante o el SKU están mal escritos?
+SKU≠Variante (distinto),489,DECOR133-KN08,DECORACION SURITDA KINAIL Y MALAWY DE CAJITA KN08,SKU DECOR133-KN08 · variante «08» (esperado DECOR133-08),Revisar: ¿la variante o el SKU están mal escritos?
+SKU≠Variante (distinto),490,DECOR133-KN09,DECORACION SURITDA KINAIL Y MALAWY DE CAJITA KN09,SKU DECOR133-KN09 · variante «09» (esperado DECOR133-09),Revisar: ¿la variante o el SKU están mal escritos?
+SKU≠Variante (distinto),491,DECOR133-KN10,DECORACION SURITDA KINAIL Y MALAWY DE CAJITA KN010,SKU DECOR133-KN10 · variante «10» (esperado DECOR133-10),Revisar: ¿la variante o el SKU están mal escritos?
+SKU≠Variante (distinto),492,DECOR133-KN11,DECORACION SURITDA KINAIL Y MALAWY DE CAJITA KN011,SKU DECOR133-KN11 · variante «011» (esperado DECOR133-011),Revisar: ¿la variante o el SKU están mal escritos?
+SKU≠Variante (distinto),493,DECOR133-KN12,DECORACION SURITDA KINAIL Y MALAWY DE CAJITA KN012,SKU DECOR133-KN12 · variante «012» (esperado DECOR133-012),Revisar: ¿la variante o el SKU están mal escritos?
+SKU≠Variante (solo ceros/guiones),539,GEL001-01,SPIDER GEL MAXGLOW GOLD 01,SKU GEL001-01 · variante «1»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),540,GEL001-02,SPIDER GEL MAXGLOW SILVER 02,SKU GEL001-02 · variante «2»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),613,GELMY004-10,SPIDER GEL M&Y 010 AMARILLO,SKU GELMY004-10 · variante «010»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),614,GELMY004-11,SPIDER GEL M&Y 011 PURPURA,SKU GELMY004-11 · variante «011»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),615,GELMY004-12,SPIDER GEL M&Y 012 DORADO,SKU GELMY004-12 · variante «012»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),626,GELMY005-10,COLOR GEL M&Y 010,SKU GELMY005-10 · variante «010»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),639,GELMY006-10,PAINLING GEL M&Y 8ml 010,SKU GELMY006-10 · variante «010»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),640,GELMY006-11,PAINLING GEL M&Y 8ml 011,SKU GELMY006-11 · variante «011»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),641,GELMY006-12,PAINLING GEL M&Y 8ml 012,SKU GELMY006-12 · variante «012»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),650,GELMY008-06,POLAR GEL M&Y DE COLORES 06,SKU GELMY008-06 · variante «6»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),651,GELMY008-07,POLAR GEL M&Y DE COLORES 07,SKU GELMY008-07 · variante «7»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),652,GELMY008-08,POLAR GEL M&Y DE COLORES 08,SKU GELMY008-08 · variante «8»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),653,GELMY008-09,POLAR GEL M&Y DE COLORES 09,SKU GELMY008-09 · variante «9»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),654,GELMY008-010,POLAR GEL M&Y DE COLORES 010,SKU GELMY008-010 · variante «10»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),655,GELMY008-011,POLAR GEL M&Y DE COLORES 011,SKU GELMY008-011 · variante «11»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),664,GELMY010-01,GEL SOLIDO CON INCRUSTACIONES 01,SKU GELMY010-01 · variante «1»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),665,GELMY010-02,GEL SOLIDO CON INCRUSTACIONES 02,SKU GELMY010-02 · variante «2»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),666,GELMY010-03,GEL SOLIDO CON INCRUSTACIONES 03,SKU GELMY010-03 · variante «3»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),667,GELMY010-04,GEL SOLIDO CON INCRUSTACIONES 04,SKU GELMY010-04 · variante «4»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),668,GELMY010-05,GEL SOLIDO CON INCRUSTACIONES 05,SKU GELMY010-05 · variante «5»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),669,GELMY010-06,GEL SOLIDO CON INCRUSTACIONES 06,SKU GELMY010-06 · variante «6»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),670,GELMY010-07,GEL SOLIDO CON INCRUSTACIONES 07,SKU GELMY010-07 · variante «7»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),671,GELMY010-08,GEL SOLIDO CON INCRUSTACIONES 08,SKU GELMY010-08 · variante «8»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),672,GELMY010-09,GEL SOLIDO CON INCRUSTACIONES 09,SKU GELMY010-09 · variante «9»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),677,GELMY011-01,POLY GEL M&Y CLEAR 01,SKU GELMY011-01 · variante «1»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),697,GELMY013-01,SOLID GEL M&Y 15ml 01,SKU GELMY013-01 · variante «1»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),698,GELMY013-02,SOLID GEL M&Y 15ml 02,SKU GELMY013-02 · variante «2»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),699,GELMY013-03,SOLID GEL M&Y 15ml 03,SKU GELMY013-03 · variante «3»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),700,GELMY013-04,SOLID GEL M&Y 15ml 04,SKU GELMY013-04 · variante «4»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),701,GELMY013-05,SOLID GEL M&Y 15ml 05,SKU GELMY013-05 · variante «5»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),702,GELMY013-06,SOLID GEL M&Y 15ml 06,SKU GELMY013-06 · variante «6»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),703,GELMY013-07,SOLID GEL M&Y 15ml 07,SKU GELMY013-07 · variante «7»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),704,GELMY013-08,SOLID GEL M&Y 15ml 08,SKU GELMY013-08 · variante «8»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),705,GELMY013-09,SOLID GEL M&Y 15ml 09,SKU GELMY013-09 · variante «9»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),723,GELMY015-01,JELLY COLOR M&Y 01,SKU GELMY015-01 · variante «1»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),724,GELMY015-02,JELLY COLOR M&Y 02,SKU GELMY015-02 · variante «2»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),725,GELMY015-03,JELLY COLOR M&Y 03,SKU GELMY015-03 · variante «3»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),726,GELMY015-04,JELLY COLOR M&Y 04,SKU GELMY015-04 · variante «4»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),727,GELMY015-05,JELLY COLOR M&Y 05,SKU GELMY015-05 · variante «5»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),728,GELMY015-06,JELLY COLOR M&Y 06,SKU GELMY015-06 · variante «6»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),729,GELMY015-07,JELLY COLOR M&Y 07,SKU GELMY015-07 · variante «7»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),730,GELMY015-08,JELLY COLOR M&Y 08,SKU GELMY015-08 · variante «8»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),731,GELMY015-09,JELLY COLOR M&Y 09,SKU GELMY015-09 · variante «9»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),749,GELMY018-01,GEL DE SATURACION NEGRO M&Y 01,SKU GELMY018-01 · variante «1»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),750,GELMY018-02,GEL DE SATURACION NEGRO M&Y 02,SKU GELMY018-02 · variante «2»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),751,GELMY018-03,GEL DE SATURACION NEGRO M&Y 03,SKU GELMY018-03 · variante «3»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),752,GELMY018-04,GEL DE SATURACION NEGRO M&Y 04,SKU GELMY018-04 · variante «4»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),753,GELMY018-05,GEL DE SATURACION NEGRO M&Y 05,SKU GELMY018-05 · variante «5»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),754,GELMY018-06,GEL DE SATURACION NEGRO M&Y 06,SKU GELMY018-06 · variante «6»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),755,GELMY018-07,GEL DE SATURACION NEGRO M&Y 07,SKU GELMY018-07 · variante «7»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),756,GELMY018-08,GEL DE SATURACION NEGRO M&Y 08,SKU GELMY018-08 · variante «8»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),757,GELMY018-09,GEL DE SATURACION NEGRO M&Y 09,SKU GELMY018-09 · variante «9»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),799,GLITT003-01,GLITTER COLA DE SIRENA LUMINOSA 1,SKU GLITT003-01 · variante «1»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),800,GLITT003-02,GLITTER COLA DE SIRENA LUMINOSA 2,SKU GLITT003-02 · variante «2»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),803,GLITT004-01,GLITTER COLA DE SIRENA SUPREME 1,SKU GLITT004-01 · variante «1»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),804,GLITT004-02,GLITTER COLA DE SIRENA SUPREME 2,SKU GLITT004-02 · variante «2»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),805,GLITT004-03,GLITTER COLA DE SIRENA SUPREME 3,SKU GLITT004-03 · variante «3»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),806,GLITT004-04,GLITTER COLA DE SIRENA SUPREME 4,SKU GLITT004-04 · variante «4»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),807,GLITT004-05,GLITTER COLA DE SIRENA SUPREME 5,SKU GLITT004-05 · variante «5»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),808,GLITT004-06,GLITTER COLA DE SIRENA SUPREME 6,SKU GLITT004-06 · variante «6»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),809,GLITT004-07,GLITTER COLA DE SIRENA SUPREME 7,SKU GLITT004-07 · variante «7»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),810,GLITT004-08,GLITTER COLA DE SIRENA SUPREME 8,SKU GLITT004-08 · variante «8»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),811,GLITT004-09,GLITTER COLA DE SIRENA SUPREME 9,SKU GLITT004-09 · variante «9»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),836,GLITT020-01,GLITTER SUPREME PEQUEÑO 1,SKU GLITT020-01 · variante «1»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),837,GLITT020-02,GLITTER SUPREME PEQUEÑO 2,SKU GLITT020-02 · variante «2»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),838,GLITT020-03,GLITTER SUPREME PEQUEÑO 3,SKU GLITT020-03 · variante «3»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),839,GLITT020-04,GLITTER SUPREME PEQUEÑO 4,SKU GLITT020-04 · variante «4»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),840,GLITT020-05,GLITTER SUPREME PEQUEÑO 5,SKU GLITT020-05 · variante «5»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),841,GLITT020-06,GLITTER SUPREME PEQUEÑO 6,SKU GLITT020-06 · variante «6»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),842,GLITT020-07,GLITTER SUPREME PEQUEÑO 7,SKU GLITT020-07 · variante «7»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),843,GLITT020-08,GLITTER SUPREME PEQUEÑO 8,SKU GLITT020-08 · variante «8»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),844,GLITT020-09,GLITTER SUPREME PEQUEÑO 9,SKU GLITT020-09 · variante «9»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),1115,PINCEL031-02,PINCEL DE RESINA #2,SKU PINCEL031-02 · variante «2»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+SKU≠Variante (solo ceros/guiones),1116,PINCEL031-012,PINCEL DE RESINA #12,SKU PINCEL031-012 · variante «12»,Sin acción: es cosmético; la foto se guarda con el SKU completo
+Precio 2 mayor que Precio 1,42,ACRI019,ACRILICO PASSION NAILS 1/4 ONZAS DE COLORES,"P1 8.500,00 · P2 9.000,00",Confirmar con Cindy cuál precio corresponde
+Precio 2 mayor que Precio 1,43,ACRI019-03,ACRILICO PASSION NAILS 1/4 ONZAS DE COLORES #3,"P1 8.500,00 · P2 9.000,00",Confirmar con Cindy cuál precio corresponde
+Precio 2 mayor que Precio 1,44,ACRI019-10,ACRILICO PASSION NAILS 1/4 ONZAS DE COLORES #10,"P1 8.500,00 · P2 9.000,00",Confirmar con Cindy cuál precio corresponde
+Precio 2 mayor que Precio 1,45,ACRI019-013,ACRILICO PASSION NAILS 1/4 ONZAS DE COLORES #13,"P1 8.500,00 · P2 9.000,00",Confirmar con Cindy cuál precio corresponde
+Precio 2 mayor que Precio 1,46,ACRI019-014,ACRILICO PASSION NAILS 1/4 ONZAS DE COLORES #14,"P1 8.500,00 · P2 9.000,00",Confirmar con Cindy cuál precio corresponde
+Precio 2 mayor que Precio 1,47,ACRI019-16,ACRILICO PASSION NAILS 1/4 ONZAS DE COLORES #16,"P1 8.500,00 · P2 9.000,00",Confirmar con Cindy cuál precio corresponde
+Precio 2 mayor que Precio 1,48,ACRI019-018,ACRILICO PASSION NAILS 1/4 ONZAS DE COLORES #18,"P1 8.500,00 · P2 9.000,00",Confirmar con Cindy cuál precio corresponde
+Precio 2 mayor que Precio 1,49,ACRI019-021,ACRILICO PASSION NAILS 1/4 ONZAS DE COLORES #21,"P1 8.500,00 · P2 9.000,00",Confirmar con Cindy cuál precio corresponde
+Precio 2 mayor que Precio 1,51,ACRI019-24,ACRILICO PASSION NAILS 1/4 ONZAS DE COLORES #24,"P1 8.500,00 · P2 9.000,00",Confirmar con Cindy cuál precio corresponde
+Precio 2 mayor que Precio 1,53,ACRI019-044,ACRILICO PASSION NAILS 1/4 ONZAS DE COLORES #44,"P1 8.500,00 · P2 9.000,00",Confirmar con Cindy cuál precio corresponde
+Precio 2 mayor que Precio 1,54,ACRI019-046,ACRILICO PASSION NAILS 1/4 ONZAS DE COLORES #46,"P1 8.500,00 · P2 9.000,00",Confirmar con Cindy cuál precio corresponde
+Precio 2 mayor que Precio 1,56,ACRI019-49,ACRILICO PASSION NAILS 1/4 ONZAS DE COLORES #49,"P1 8.500,00 · P2 9.000,00",Confirmar con Cindy cuál precio corresponde
+Precio 2 mayor que Precio 1,57,ACRI019-050,ACRILICO PASSION NAILS 1/4 ONZAS DE COLORES #50,"P1 8.500,00 · P2 9.000,00",Confirmar con Cindy cuál precio corresponde
+Precio 2 mayor que Precio 1,58,ACRI019-051,ACRILICO PASSION NAILS 1/4 ONZAS DE COLORES #51,"P1 8.500,00 · P2 9.000,00",Confirmar con Cindy cuál precio corresponde
+Precio 2 mayor que Precio 1,59,ACRI019-052,ACRILICO PASSION NAILS 1/4 ONZAS DE COLORES #52,"P1 8.500,00 · P2 9.000,00",Confirmar con Cindy cuál precio corresponde
+Precio 2 mayor que Precio 1,60,ACRI019-53,ACRILICO PASSION NAILS 1/4 ONZAS DE COLORES #53,"P1 8.500,00 · P2 9.000,00",Confirmar con Cindy cuál precio corresponde
+Precio 2 mayor que Precio 1,61,ACRI019-54,ACRILICO PASSION NAILS 1/4 ONZAS DE COLORES #54,"P1 8.500,00 · P2 9.000,00",Confirmar con Cindy cuál precio corresponde
+Precio 2 mayor que Precio 1,62,ACRI019-055,ACRILICO PASSION NAILS 1/4 ONZAS DE COLORES #55,"P1 8.500,00 · P2 9.000,00",Confirmar con Cindy cuál precio corresponde
+Precio 2 mayor que Precio 1,63,ACRI019-056,ACRILICO PASSION NAILS 1/4 ONZAS DE COLORES #56,"P1 8.500,00 · P2 9.000,00",Confirmar con Cindy cuál precio corresponde
+Precio 2 mayor que Precio 1,64,ACRI019-57,ACRILICO PASSION NAILS 1/4 ONZAS DE COLORES #57,"P1 8.500,00 · P2 9.000,00",Confirmar con Cindy cuál precio corresponde
+Precio 2 mayor que Precio 1,65,ACRI019-058,ACRILICO PASSION NAILS 1/4 ONZAS DE COLORES 58,"P1 8.500,00 · P2 9.000,00",Confirmar con Cindy cuál precio corresponde
+Precio 2 mayor que Precio 1,66,ACRI019-063,ACRILICO PASSION NAILS 1/4 ONZAS DE COLORES 63,"P1 8.500,00 · P2 9.000,00",Confirmar con Cindy cuál precio corresponde
+Precio 2 mayor que Precio 1,67,ACRI019-059,ACRILICO PASSION NAILS 1/4 ONZAS DE COLORES 59,"P1 8.500,00 · P2 9.000,00",Confirmar con Cindy cuál precio corresponde
+Precio 2 mayor que Precio 1,68,ACRI020,ACRILICO M&Y ROSA CLEAR 30G,"P1 6.300,00 · P2 6.600,00",Confirmar con Cindy cuál precio corresponde
+Precio 2 mayor que Precio 1,69,ACRI021,ACRILICO M&Y CLEAR 30G,"P1 6.300,00 · P2 6.600,00",Confirmar con Cindy cuál precio corresponde
+Precio 2 mayor que Precio 1,70,ACRI022,ACRILICO M&Y WITHE 30G,"P1 6.300,00 · P2 6.600,00",Confirmar con Cindy cuál precio corresponde
+Precio 2 mayor que Precio 1,71,ACRI023,ACRILICO M&Y PEARL BLUSH 30G,"P1 6.300,00 · P2 6.600,00",Confirmar con Cindy cuál precio corresponde
+Precio 2 mayor que Precio 1,72,ACRI024,ACRILICO M&Y ROSA CLEAR 120G,"P1 15.300,00 · P2 16.300,00",Confirmar con Cindy cuál precio corresponde
+Precio 2 mayor que Precio 1,73,ACRI025,ACRILICO M&Y CLEAR 120G,"P1 15.300,00 · P2 16.300,00",Confirmar con Cindy cuál precio corresponde
+Precio 2 mayor que Precio 1,74,ACRI026,ACRILICO M&Y WITHIE 120G,"P1 15.300,00 · P2 16.300,00",Confirmar con Cindy cuál precio corresponde
+Precio 2 mayor que Precio 1,75,ACRI027,ACRILICO M&Y PEARL BLUSH 120G,"P1 15.300,00 · P2 16.300,00",Confirmar con Cindy cuál precio corresponde
+Precio 2 mayor que Precio 1,278,DECOR032,SET DE PERLAS DE COLORES X12,"P1 8.500,00 · P2 9.000,00",Confirmar con Cindy cuál precio corresponde
+Precio 2 mayor que Precio 1,303,DECOR039,BALINES REFLECTIVOS,"P1 4.200,00 · P2 4.500,00",Confirmar con Cindy cuál precio corresponde
+Precio 2 mayor que Precio 1,400,DECOR118,CARRUSEL DE MARIPOSA,"P1 7.300,00 · P2 7.700,00",Confirmar con Cindy cuál precio corresponde
+Precio 2 mayor que Precio 1,1009,PELO002,PLANCHA PARA EXTENCION DE CABELLO,"P1 50.200,00 · P2 53.100,00",Confirmar con Cindy cuál precio corresponde
+Precio 2 mayor que Precio 1,1121,PINCEL046,BLEDO MAN FEI,"P1 6.900,00 · P2 16.200,00",Confirmar con Cindy cuál precio corresponde
+Precio 2 mayor que Precio 1,1391,SEMI044-005,SEMIPERMANENTE STAR NAILS 005,"P1 5.600,00 · P2 7.500,00",Confirmar con Cindy cuál precio corresponde
+Precio 2 mayor que Precio 1,1392,SEMI044-006,SEMIPERMANENTE STAR NAILS 006,"P1 5.600,00 · P2 7.500,00",Confirmar con Cindy cuál precio corresponde
+Precio 2 mayor que Precio 1,1393,SEMI044-007,SEMIPERMANENTE STAR NAILS 007,"P1 5.600,00 · P2 7.500,00",Confirmar con Cindy cuál precio corresponde
+Precio 2 mayor que Precio 1,1394,SEMI044-008,SEMIPERMANENTE STAR NAILS 008,"P1 5.600,00 · P2 7.500,00",Confirmar con Cindy cuál precio corresponde
+Precio 2 mayor que Precio 1,1397,SEMI044-017,SEMIPERMANENTE STAR NAILS 017,"P1 5.600,00 · P2 7.500,00",Confirmar con Cindy cuál precio corresponde
+Precio 2 mayor que Precio 1,1399,SEMI044-022,SEMIPERMANENTE STAR NAILS 022,"P1 5.600,00 · P2 7.500,00",Confirmar con Cindy cuál precio corresponde
+Precio 2 mayor que Precio 1,1400,SEMI044-027,SEMIPERMANENTE STAR NAILS 027,"P1 5.600,00 · P2 7.500,00",Confirmar con Cindy cuál precio corresponde
+Precio 2 mayor que Precio 1,1401,SEMI044-030,SEMIPERMANENTE STAR NAILS 030,"P1 5.600,00 · P2 7.500,00",Confirmar con Cindy cuál precio corresponde
+Padre sin fila propia (informativo),76,ACRI028-01,ACRILICOS M&Y 1/4 DE ONZA DE COLORES,el código padre ACRI028 no tiene su propia fila,Sin acción: el catálogo agrupa igual por código padre
+Padre sin fila propia (informativo),1029,PESTA002-14,PESTAÑAS VOLUMEN RUSO X PUNTO 14MM,el código padre PESTA002 no tiene su propia fila,Sin acción: el catálogo agrupa igual por código padre
+Padre sin fila propia (informativo),1035,PESTA008-02,PINZA NAVINA PARA PESTAÑAS PELO A PELO 02,el código padre PESTA008 no tiene su propia fila,Sin acción: el catálogo agrupa igual por código padre
+Padre sin fila propia (informativo),1039,PESTA009-N,PINZA PARA PESTAÑAS PUNTO A PUNTO CON CEPILLO - NEGRO,el código padre PESTA009 no tiene su propia fila,Sin acción: el catálogo agrupa igual por código padre
+Padre sin fila propia (informativo),1046,PESTA010-1,PINZA PARA PESTAÑAS FUCSIA 1,el código padre PESTA010 no tiene su propia fila,Sin acción: el catálogo agrupa igual por código padre
+Padre sin fila propia (informativo),1049,PESTA015-14,PESTAÑAS VOLUMEN RUSO MARCA QUEENIGHT 10P 14MM,el código padre PESTA015 no tiene su propia fila,Sin acción: el catálogo agrupa igual por código padre
+Padre sin fila propia (informativo),1053,PESTA020-14,PESTAÑAS NAGARAKU DE COLORES POR PUNTO 14MM,el código padre PESTA020 no tiene su propia fila,Sin acción: el catálogo agrupa igual por código padre
+Padre sin fila propia (informativo),1055,PESTA021-10,PESTAÑAS MAC PUNTO A PUNTO 10MM,el código padre PESTA021 no tiene su propia fila,Sin acción: el catálogo agrupa igual por código padre
+Padre sin fila propia (informativo),1057,PESTA022-10,PESTAÑAS NAGARAKU EFECTO ANIME CON ADHES 10MM,el código padre PESTA022 no tiene su propia fila,Sin acción: el catálogo agrupa igual por código padre
+Padre sin fila propia (informativo),1063,PESTA027-10,PESTAÑA NIÑA BONITA 10P 10MM,el código padre PESTA027 no tiene su propia fila,Sin acción: el catálogo agrupa igual por código padre
+Padre sin fila propia (informativo),1069,PESTA029-12,PESTAÑA NIÑA BONITA CON GLITTER 12MM,el código padre PESTA029 no tiene su propia fila,Sin acción: el catálogo agrupa igual por código padre
+Padre sin fila propia (informativo),1070,PESTA031-10,PESTAÑAS BONITA NAIL 20P 10 MM,el código padre PESTA031 no tiene su propia fila,Sin acción: el catálogo agrupa igual por código padre
+Padre sin fila propia (informativo),1073,PESTA032-10,PESTAÑAS BONITA NAILS 30P 10MM,el código padre PESTA032 no tiene su propia fila,Sin acción: el catálogo agrupa igual por código padre
+Padre sin fila propia (informativo),1097,PINCEL007-08,PINCEL DE FLOR M&Y #8 KOLINSKY,el código padre PINCEL007 no tiene su propia fila,Sin acción: el catálogo agrupa igual por código padre
+Padre sin fila propia (informativo),1135,PUNTA001-1R,PUNTAS 5 EN 1 PASSION NAILS ROJO,el código padre PUNTA001 no tiene su propia fila,Sin acción: el catálogo agrupa igual por código padre
+Padre sin fila propia (informativo),1141,PUNTA008-ML4216,PUNTAS DE CARBURO TORNASOL ML4216,el código padre PUNTA008 no tiene su propia fila,Sin acción: el catálogo agrupa igual por código padre
+Padre sin fila propia (informativo),1145,PUNTA010-1,PUNTAS DE CERAMICA RETIRO,el código padre PUNTA010 no tiene su propia fila,Sin acción: el catálogo agrupa igual por código padre
+Padre sin fila propia (informativo),1162,PUNTA025-1V,PUNTA DE SILICONA PARA CUTICULA M&Y VERDE,el código padre PUNTA025 no tiene su propia fila,Sin acción: el catálogo agrupa igual por código padre
+Padre sin fila propia (informativo),1165,PUNTA031-4209,PUNTA 5 EN 1 DEL 4209 AL 4209,el código padre PUNTA031 no tiene su propia fila,Sin acción: el catálogo agrupa igual por código padre
+Padre sin fila propia (informativo),1206,SEMI008-01,SEMIPERMANENTES M&Y PREMIUM 18ML 01,el código padre SEMI008 no tiene su propia fila,Sin acción: el catálogo agrupa igual por código padre
+Padre sin fila propia (informativo),1250,SEMI015-03,RUBBER BASE DE COLORES M&Y 15ml 03,el código padre SEMI015 no tiene su propia fila,Sin acción: el catálogo agrupa igual por código padre
+Padre sin fila propia (informativo),1333,SEMI021-01,PROMOCION TRASLUCIDO #12 #5 #7,el código padre SEMI021 no tiene su propia fila,Sin acción: el catálogo agrupa igual por código padre
+Padre sin fila propia (informativo),1368,SEMI032-01,SEMIPERMANENTE REFLECTIVO MEILIS 01,el código padre SEMI032 no tiene su propia fila,Sin acción: el catálogo agrupa igual por código padre
+Padre sin fila propia (informativo),1391,SEMI044-005,SEMIPERMANENTE STAR NAILS 005,el código padre SEMI044 no tiene su propia fila,Sin acción: el catálogo agrupa igual por código padre
+Variante sin color (círculo),76,ACRI028-01,ACRILICOS M&Y 1/4 DE ONZA DE COLORES,el grupo ACRI028 tiene 111 colores y a esta le falta,Asignar color con /revision o con la futura pasada de color
+Variante sin color (círculo),542,GEL003-SJ75,POLY GEL STAR NAILS SJ75,el grupo GEL003 tiene 1 colores y a esta le falta,Asignar color con /revision o con la futura pasada de color
+Variante sin color (círculo),543,GEL003-SJ76,POLY GEL STAR NAILS SJ76,el grupo GEL003 tiene 1 colores y a esta le falta,Asignar color con /revision o con la futura pasada de color
+Variante sin color (círculo),544,GEL003-SJ73,POLY GEL STAR NAILS SJ73,el grupo GEL003 tiene 1 colores y a esta le falta,Asignar color con /revision o con la futura pasada de color
+Variante sin color (círculo),1333,SEMI021-01,PROMOCION TRASLUCIDO #12 #5 #7,el grupo SEMI021 tiene 2 colores y a esta le falta,Asignar color con /revision o con la futura pasada de color
