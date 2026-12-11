@@ -185,3 +185,9 @@ El dueño pidió editar las fotos de una carpeta de prueba (12 frascos de gel "S
 - **App de fotos:** archivo nuevo `src/revisionHtml.ts` (GENERADO desde `revision.html`, no editar a mano) + ruta `GET /revision` en `src/index.ts`. Copia de seguridad previa en el scratchpad de la sesión (`respaldo-app-fotos-2026-12-10`).
 - **Estado:** desplegado y verificado en STAGING (pide sesión; con sesión carga bien). PRODUCCIÓN pendiente de OK; versión actual de producción (punto de retorno): `99379023-1868-406f-a0d7-6940721f6ee9` (21-oct-2026).
 - **Vista previa del catálogo:** `prueba.catalogo-supremenails.pages.dev` quedó con `revision.html` incluido (es pública, igual que toda la vista previa; los datos ya son públicos vía el Sheet). No incluir `revision.html` en los despliegues de producción del catálogo.
+
+## Registro 2026-12-10 (noche) — `/revision` PUBLICADA en producción (app de fotos)
+- **Desplegado:** app de fotos producción, versión `e458dc10-bede-4606-b2c6-038c5a3a6cc8`. **Punto de retorno:** `99379023-1868-406f-a0d7-6940721f6ee9` (`wrangler rollback` o Cloudflare → Workers → Deployments).
+- **Verificado:** sin sesión `/revision`, `/`, `/health`, `/api/*`, `/admin/*` → 302; `/fotos/*` y `/miniatura/*` → 200. Con sesión: `/revision` carga (1.975 filas, 3 revisiones con casos), `/health` ok, la app de fotos abre normal (1841 productos, 365 pendientes). Catálogo: 12/12 fotos probadas cargan.
+- **Cambio de código:** solo ruta nueva `GET /revision` + `src/revisionHtml.ts` (generado desde `revision.html`). Crons sin cambios.
+- **Cómo actualizar la página en el futuro:** editar `revision.html` en el repo del catálogo, regenerar `revisionHtml.ts` (JSON.stringify del HTML) y desplegar la app de fotos (`--env staging`, probar, luego `--env production`).
