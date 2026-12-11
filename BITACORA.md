@@ -165,3 +165,15 @@ El dueño pidió editar las fotos de una carpeta de prueba (12 frascos de gel "S
 - **Efectos a recordar:** `/health` ahora también pide sesión. El cron del Worker no se afecta. Los scripts de mantenimiento que llaman `/admin/*` o `/api/*` necesitarán una **llave de máquina** (service token) — pendiente, se crea cuando se necesite.
 - **Reversión:** borrar la aplicación «Fotos PRODUCCION – equipo» en Zero Trust → Access controls → Applications (un minuto). Las otras dos no molestan.
 - **Límite actual:** Access solo decide quién entra. Los tres usuarios pueden hacer lo mismo dentro de la app de fotos; los roles reales (Super / Admin / General) llegan con el panel.
+
+## Registro 2026-12-10 (noche) — Candados del Sheet (hoja Lis-de-Pro-y-Ser)
+- **Antes:** el Sheet no tenía ninguna protección.
+- **Puestas (Datos → Proteger hojas e intervalos):**
+  1. Encabezado `A7:AB7` — edición **solo el dueño** (el catálogo lee las columnas por nombre).
+  2. `I8:J2807` (Foto, Cantidad de fotos) — **solo advertencia** al editar.
+  3. `N8:U2807` (Enlace foto 1–8) — **solo advertencia** al editar.
+- **NO protegido a propósito:** `V` Visible en catálogo (el equipo la usa a diario y la app de fotos la rellena), precios, nombres, categorías y el SKU de la columna B.
+- **Por qué advertencia y no bloqueo en fotos:** un bloqueo duro podría dejar fuera a la cuenta que usa la app de fotos y frenar el flujo.
+- **Verificado:** el CSV que lee el catálogo quedó idéntico antes y después; catálogo responde 200.
+- **Límite:** no evita un cambio masivo de SKU (columna B), que fue lo que rompió las fotos en noviembre; lo cubrirá el panel con registro de cambios y deshacer.
+- **Reversión:** Datos → Proteger hojas e intervalos → borrar cada protección.
