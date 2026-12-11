@@ -214,3 +214,7 @@ El dueño pidió editar las fotos de una carpeta de prueba (12 frascos de gel "S
 - La foto se guarda con el **SKU completo del Sheet** (`SKU/N.jpg`), no armado como padre+variante (hay ~71 casos SKU≠Variante). Panel real: ID interno inmutable + SKU único validado; cada foto guarda su ruta. Prototipo v2 muestra «Se guardará como…», avance «X de Y fotos» y el interruptor «Se fotografía» solo para Super.
 
 - Confirmado 2026-12-10: tope 8 fotos/producto se mantiene; sin exportación a Shopify (Leo la sube a mano). Solo catálogo web.
+
+## Requisitos añadidos 2026-12-10 — métricas en el panel y precios por Excel
+- **Métricas:** Super/Admin ven productos y variantes más agregados al carrito, más pedidos y otros indicadores; General ve una versión limitada. **Hoy no se registra ningún evento** (el pedido sale por WhatsApp), por lo que hay que empezar a registrar cuanto antes (historia no recuperable). Detalle, eventos, tableros y privacidad: `PANEL_METRICAS_Y_PRECIOS.md`. «Pedido enviado» = intención, no venta confirmada.
+- **Precios:** Leo decidió usar el Excel/Sheet actual. Cindy exporta todos los productos de Siigo; se cruza por SKU y se actualizan SOLO las columnas de precio (informe previo, aprobación, copia de seguridad, nunca 0/vacío). En la Fase 5 pasa a ser «Importar precios» del panel. Ya no se hace maqueta de precios aparte. Falta un Excel de ejemplo de Siigo.
