@@ -296,3 +296,8 @@ El dueño pidió editar las fotos de una carpeta de prueba (12 frascos de gel "S
 - Limitación honesta: ambas copias están en el mismo disco físico (protegen de borrados/errores de carpeta, no de falla del SSD). Mitigación existente: R2 + `catalogo-fotos-prod-backup` (nube, misma cuenta). Pendiente opcional: disco/USB externo.
 - Regla de trabajo: descargas grandes al disco grande, no a `/` (ver memoria `feedback-descargas-disco-grande`).
 - 2026-12-11 Disco pequeño (`/`): Leo autorizó «solo cachés». Borradas únicamente cachés de Chrome (Cache/Code Cache/GPUCache de 4 perfiles; NO sesiones), pip, thumbnails y mesa_shader_cache. Liberado ~1 GB: 4,2 → 5,2 GB libres (94 % → 92 %). NO tocados: `~/.cache/ms-playwright` (1,8 GB, navegadores de pruebas: no se recrean solos), `~/.cache/suviajero-evidencia` (471 MB, datos de otro proyecto), `.config`, `.claude`, carpetas de proyectos. Mover proyectos al disco grande: pendiente de OK de Leo.
+
+## Registro 2026-12-11 — Verificación en dos pasos (2FA)
+- Cloudflare (cuenta `trespa.paginas@gmail.com`, la que tiene Pages, Workers, R2, D1 y Access): la página de seguridad muestra **Two-Factor Authentication = Inactive** (app TOTP: «Set up»; llave de hardware: «Add key»; por correo: «Enable»). **Riesgo real confirmado.** Leo la activa personalmente.
+- Google (cuenta del Sheet/Drive): se dejó abierta `myaccount.google.com/signinoptions/twosv`; Google pidió la contraseña de Leo (no se ingresó). Estado de 2FA sin confirmar; lo ve Leo al entrar.
+- Claude NO activa ni cambia ajustes de seguridad de cuentas: los hace Leo.
