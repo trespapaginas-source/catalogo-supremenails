@@ -878,6 +878,49 @@ const ls = {
   get(k, d=null){ try{ const v = localStorage.getItem(k); return v === null ? d : v; }catch{ return d; } },
   set(k, v){ try{ localStorage.setItem(k, v); }catch{} }
 };
+/* ---------- Registro anónimo de uso (alimenta el futuro panel de métricas) ----------
+   Sin cookies, sin IP y sin datos personales: solo el código del producto, cantidades y el texto buscado.
+   Cada visita usa un código aleatorio que se borra al cerrar la pestaña. Nunca debe afectar al catálogo: todo va en try/catch. */
+const Track = (()=>{
+  const URL_EV = '/api/evento', cola = [], vistos = new Map();
+  let sid = '', timer = 0;
+  try{
+    sid = sessionStorage.getItem('sid') || '';
+    if(!sid){ sid = Array.from(crypto.getRandomValues(new Uint8Array(12)), b=>(b%36).toString(36)).join(''); sessionStorage.setItem('sid', sid); }
+  }catch{ sid = ''; }
+  const disp = () => (innerWidth < 768 ? 'movil' : 'escritorio');
+  function enviar(){
+    clearTimeout(timer); timer = 0;
+    if(!sid || !cola.length) return;
+    const cuerpo = JSON.stringify({sid, disp:disp(), ev:cola.splice(0, 25)});
+    try{
+      if(!(navigator.sendBeacon && navigator.sendBeacon(URL_EV, new Blob([cuerpo], {type:'text/plain'}))))
+        fetch(URL_EV, {method:'POST', body:cuerpo, keepalive:true, headers:{'Content-Type':'text/plain'}}).catch(()=>{});
+    }catch{}
+  }
+  function ev(t, sku, extra, ahora){
+    try{
+      if(!sid) return;
+      const k = t + '|' + (sku || '');
+      const antes = vistos.get(k), n = Date.now();
+      if((t === 'ficha' || t === 'grupo') && antes && n - antes < 20000) return;   // evita contar dos veces el mismo vistazo
+      vistos.set(k, n);
+      cola.push(Object.assign({t, sku:sku || undefined}, extra || {}));
+      if(ahora) enviar(); else if(!timer) timer = setTimeout(enviar, 2500);
+    }catch{}
+  }
+  let tBusq = 0, ultimaBusq = '';
+  function busqueda(q, n){
+    clearTimeout(tBusq);
+    if(!q || q.length < 3) return;
+    tBusq = setTimeout(()=>{ if(q !== ultimaBusq){ ultimaBusq = q; ev('busqueda', null, {q, n}); } }, 1500);   // solo cuando termina de escribir
+  }
+  addEventListener('pagehide', enviar);
+  document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState === 'hidden') enviar(); });
+  try{ if(sid && !sessionStorage.getItem('sid_v')){ sessionStorage.setItem('sid_v', '1'); ev('visita'); } }catch{}
+  return {ev, busqueda, enviar};
+})();
+
 function readCache(){
   try{ const c = JSON.parse(ls.get(CACHE_KEY)); return c && c.v === 2 && Array.isArray(c.products) && c.products.length ? c.products : null; }
   catch{ return null; }
@@ -1409,6 +1452,7 @@ function addToCart(sku, sourceEl){
   if(!sku || cart.has(sku)) return;
   cart.set(sku, 1);
   saveCart();
+  Track.ev('carrito_add', sku, {n:1});
   syncCartButtons(sku);
   if(sourceEl) flyToCart(sourceEl);
   setTimeout(()=>updateCartUI(true), sourceEl ? 520 : 0);      // el contador reacciona cuando "llega" el producto
@@ -1419,6 +1463,7 @@ function removeFromCart(sku){
   if(!cart.has(sku)) return;
   cart.delete(sku);
   saveCart();
+  Track.ev('carrito_quitar', sku);
   syncCartButtons(sku);
   updateCartUI(false);
 }
@@ -1554,6 +1599,7 @@ function openProductModal(sku, groupId){
   modalOverlay.querySelector('.product-modal').classList.remove('is-variants');
   modalOptions.hidden = true; modalOptions.innerHTML = '';
   modalOverlay.dataset.sku = sku;
+  Track.ev('ficha', sku);
   fillModal({code:p.sku, name:p.name, medida:p.medida, brand:p.brand, tipo:p.tipo, cat:p.cat, price:p.price, imgs:p.imgs}, false);
   setModalCartState(cart.has(sku));
   modalOverlay.classList.add('is-open');
@@ -1693,6 +1739,7 @@ function showGroupView(animate){
     ? {code:o.sku, name:o.name, medida:o.medida, brand:o.brand, tipo:o.tipo, cat:o.cat, price:o.price, imgs:o.imgs.length ? o.imgs : cover}
     : {code:it.id, name:it.title, medida:it.medida, brand:it.brand, tipo:it.tipo, cat:it.cat, price:it.price, priceFrom:it.priceFrom, imgs:cover}, animate);
   modalOverlay.dataset.sku = o ? o.sku : '';
+  if(o) Track.ev('ficha', o.sku); else Track.ev('grupo', it.id);
   setModalCartState(o ? cart.has(o.sku) : false, !o);
   const st = document.getElementById('moptState');
   st.textContent = o ? 'Elegida: ' + optTitle(it.options[modalGroup.sel]) : 'Elige una opción';
@@ -1843,6 +1890,7 @@ function applySearch(){
   view.items = q ? filterItems(view.all, q) : view.all;
   drawListing();
   scrollToListStart();
+  Track.busqueda(q, view.items.length);
 }
 searchInput.addEventListener('input', ()=>{
   clearTimeout(searchTimer);
@@ -1992,6 +2040,7 @@ checkoutCity.addEventListener('input', ()=>{ if(checkoutCity.value.trim() !== ci
 function openCheckoutModal(){
   const lines = cartLines();
   if(!lines.length) return;
+  Track.ev('checkout', null, {n:lines.length});
   checkoutSummary.innerHTML = lines.map(({p,qty})=>`<div class="co-line"><span><i>${qty}×</i>${escapeHtml(p.name)}</span><b>${p.price ? fmtPrice(p.price*qty) : 'Consultar'}</b></div>`).join('');
   checkoutTotal.textContent = fmtTotal(cartTotals());
   const saved = readCustomer();
@@ -2025,6 +2074,12 @@ document.getElementById('checkoutSendBtn').addEventListener('click', ()=>{
   const total = `Total estimado: ${fmtTotal(t)}${t.unpriced && t.total ? ' (+ productos por consultar)' : ''}`;
   const msg = `Hola, quiero hacer este pedido:\n\n${list}\n\n${total}\n\nNombre: ${name}\nCiudad: ${city}`;
   ls.set('customer', JSON.stringify({name, city}));
+  try{
+    const ped = Array.from(crypto.getRandomValues(new Uint8Array(10)), b=>(b%36).toString(36)).join('');
+    Track.ev('pedido', null, {ped, total:Math.round(t.total || 0), n:lines.length});
+    lines.forEach(({p,qty}) => Track.ev('pedido_linea', p.sku, {ped, n:qty}));
+    Track.enviar();   // envío inmediato: la ventana de WhatsApp se abre a continuación
+  }catch{}
   window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
   closeCheckoutModal();
 });
