@@ -225,7 +225,8 @@ h3{font:400 18px/1.15 var(--serif);margin:14px 0 8px}
 .gcard .ck{position:absolute;left:8px;top:8px;width:26px;height:26px;border-radius:50%;background:#fffd;border:2px solid #fff;display:grid;place-items:center;font-size:14px;font-weight:700;color:#fff;box-shadow:0 0 0 1.5px #0003}
 .gcard.sel .ck{background:var(--accent)} .gcard.sel{box-shadow:0 0 0 3px var(--accent)}
 .gcard .sug{position:absolute;right:8px;top:8px}
-.gcard.off{opacity:.55}
+.gcard.off{opacity:.8}.gcard.off .ck{background:#fffd}
+.lnkb{font-weight:700;color:var(--accent);text-decoration:underline;font-size:12px;padding:2px 4px}
 
 /* barra inferior */
 .nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(480px,100vw);z-index:30;background:#fffffff2;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:grid;padding:6px 6px calc(6px + var(--safe-b))}
@@ -344,7 +345,7 @@ const byParent = sku => ALL().find(v => v.sku === sku);
 
 const st = {tab:'productos', role:'super', q:'', filter:'todos', pid:null, fsub:'captura', csub:'una', defObj:1, sesion:null, verLista:false, cur:null, confNoDispCur:false, dupe:null,
   sel:{cats:new Set(), q:'', marcados:new Set(), noDisp:new Set(), conf:false}, buscar:'', gal:{q:'', cats:new Set(), inc:false, sel:new Set(), mode:false, anchor:null, confDel:null, confAll:false},
-  demo:false, ajOpen:false, col:null, colEdit:null, sug:{}, gridOff:new Set(), offline:false, sheet:null, focus:null};
+  demo:false, ajOpen:false, col:null, colEdit:null, sug:{}, gridOn:new Set(), offline:false, sheet:null, focus:null};
 let undoStack = [], LOG = [], snapBefore = JSON.stringify(DATA);
 const WHO = {super:'Leo', admin:'Admin', general:'Equipo'};
 const objDe = v => v.obj || st.defObj;
@@ -524,8 +525,8 @@ function colorUnaHtml(v, edit, total){
     (edit ? '' : '<div class="row2"><button class="btn" type="button" data-act="nolleva" data-sku="' + v.sku + '">No lleva color</button><button class="btn" type="button" data-act="saltar">Dejar para después</button></div>') + '</div>';
 }
 function colorGridHtml(q){
-  sugerirTodos(); const on = q.filter(v => !st.gridOff.has(v.sku) && st.sug[v.sku] && st.sug[v.sku] !== 'cargando').length;
-  return '<p class="sub">Revisa los colores sugeridos. <b>Desmarca</b> los que se vean mal: esos los ajustas después, uno por uno.</p><div class="ggrid">' + q.map(v => { const s = st.sug[v.sku], ok = s && s !== 'cargando', off = st.gridOff.has(v.sku);
+  sugerirTodos(); const on = q.filter(v => st.gridOn.has(v.sku) && st.sug[v.sku] && st.sug[v.sku] !== 'cargando').length;
+  return '<p class="sub">Mira la foto y el círculo sugerido. <b>Toca solo los que coincidan</b> para aprobarlos; los que no, ajústalos después uno por uno. <button class="lnkb" type="button" data-act="aprobartodas">Aprobar todas</button></p><div class="ggrid">' + q.map(v => { const s = st.sug[v.sku], ok = s && s !== 'cargando', off = !st.gridOn.has(v.sku);
     return '<button class="gcard' + (off ? ' off' : ' sel') + '" type="button" data-gtog="' + v.sku + '"><div class="ph"><img src="' + v.photos[0].url + '" alt=""></div><span class="ck">' + (off ? '' : '✓') + '</span><span class="sug">' + (ok ? swatch({c:s, fx:''}, 'sm') : '') + '</span><div class="meta"><div><b>' + v.sku + '</b><span>' + (ok ? s : 'calculando…') + '</span></div></div></button>'; }).join('') + '</div>' +
     '<div class="sticky"><button class="btn primary" type="button" data-act="confirmargrid"' + (on ? '' : ' disabled') + '>Confirmar ' + plural(on,'sugerencia','sugerencias') + '</button></div>';
 }
@@ -635,7 +636,7 @@ document.addEventListener('click', ev => {
   if(d.quitar){ st.sesion = st.sesion.filter(x => x !== d.quitar); if(!st.sesion.length) st.sesion = null; render(); return; }
   if(d.cat){ const S = st.sel; if(d.cat === '__todas__') S.cats.clear(); else S.cats.has(d.cat) ? S.cats.delete(d.cat) : S.cats.add(d.cat); render(); return; }
   if(d.gcat){ const G = st.gal; if(d.gcat === '__todas__') G.cats.clear(); else G.cats.has(d.gcat) ? G.cats.delete(d.gcat) : G.cats.add(d.gcat); render(); return; }
-  if(d.gtog){ st.gridOff.has(d.gtog) ? st.gridOff.delete(d.gtog) : st.gridOff.add(d.gtog); render(); return; }
+  if(d.gtog){ st.gridOn.has(d.gtog) ? st.gridOn.delete(d.gtog) : st.gridOn.add(d.gtog); render(); return; }
   if(d.gcard){ const G = st.gal; const lista = [...document.querySelectorAll('[data-gcard]')].map(e => e.dataset.gcard), i = lista.indexOf(d.gcard);
     if(G.mode || ev.ctrlKey || ev.metaKey || ev.shiftKey){ if(ev.shiftKey && G.anchor !== null){ const [a,b] = [Math.min(G.anchor,i), Math.max(G.anchor,i)]; lista.slice(a,b+1).forEach(s => G.sel.add(s)); } else { G.sel.has(d.gcard) ? G.sel.delete(d.gcard) : G.sel.add(d.gcard); G.anchor = i; } if(!G.mode && G.sel.size) G.mode = true; render(); }
     else { st.sheet = {type:'detalle', sku:d.gcard}; render(); } return; }
@@ -690,7 +691,8 @@ document.addEventListener('click', ev => {
     case 'confirmarcolor': { const v = byParent(d.sku), S = st.col, edit = !!st.colEdit; const col = guardarColor(v, S.c); st.col = null; mutate((edit ? 'Cambió el color de ' : 'Confirmó el color de ') + v.sku, () => { v.color = col; v.colorSkip = false; }); if(edit){ st.colEdit = null; st.tab = 'galeria'; render(); } break; }
     case 'nolleva': { const v = byParent(d.sku); st.col = null; mutate(v.sku + ': no lleva color', () => { v.colorSkip = true; }); break; }
     case 'saltar': { const q = colaColor(); if(q.length > 1){ const v = q[0]; const fin = DATA.find(p => p === v.p); fin.variants.splice(fin.variants.indexOf(v), 1); fin.variants.push(v); } st.col = null; render(); break; }
-    case 'confirmargrid': { const q = colaColor().filter(v => !st.gridOff.has(v.sku) && st.sug[v.sku] && st.sug[v.sku] !== 'cargando'); mutate('Confirmó el color de ' + q.length + ' variantes (sugerencias)', () => { q.forEach(v => { v.color = {c:st.sug[v.sku]}; }); }); break; }
+    case 'aprobartodas': colaColor().forEach(v => { if(st.sug[v.sku] && st.sug[v.sku] !== 'cargando') st.gridOn.add(v.sku); }); render(); break;
+    case 'confirmargrid': { const q = colaColor().filter(v => st.gridOn.has(v.sku) && st.sug[v.sku] && st.sug[v.sku] !== 'cargando'); mutate('Confirmó el color de ' + q.length + ' variantes (sugerencias)', () => { q.forEach(v => { v.color = {c:st.sug[v.sku]}; }); }); break; }
     /* galería */
     case 'ginc': st.gal.inc = !st.gal.inc; render(); break;
     case 'gmode': st.gal.mode = !st.gal.mode; if(!st.gal.mode) st.gal.sel.clear(); render(); break;
