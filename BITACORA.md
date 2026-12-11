@@ -199,3 +199,7 @@ El dueño pidió editar las fotos de una carpeta de prueba (12 frascos de gel "S
 - **Verificado:** flujo completo por script sin errores; General sin botones de edición. NO probado: cámara real del celular, ni con el equipo.
 - **Aún no incluye:** precios desde el Excel de Siigo (siguiente maqueta), eliminar con papelera visible, login.
 - **Decisiones a recoger del equipo:** ¿el tap-en-la-foto es cómodo con una mano?, ¿entienden «Visible» vs «Disponible»?, ¿el código automático estorba?, ¿qué más hacen a diario que falte?
+
+## Requisito añadido 2026-12-10 — Sesiones de captura en bloque (panel)
+- Leo aclaró que las fotos se toman **en bloque**, no producto por producto. El panel debe **conservar y extender** las sesiones de la app de fotos actual (`/api/sesion`, `/api/objetivos`: selección por categoría/búsqueda/casillas, "Iniciar", cola de pendientes, fotos por producto, no disponible/no fotografiar, sesión compartida entre teléfonos).
+- El prototipo `prototipo-panel.html` aún NO tiene modo sesión: pendiente añadirlo. El color de variantes debe encajar sin frenar al fotógrafo (propuesta: segunda pasada de color con sugerencia automática).
