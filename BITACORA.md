@@ -150,3 +150,9 @@ El dueño pidió editar las fotos de una carpeta de prueba (12 frascos de gel "S
 - Un intento de sincronizar con GitHub chocó con cambios locales; el dueño ordenó descartar lo local y trabajar solo con GitHub.
 - Se activó GitHub Pages como enlace público mientras se diagnosticaba Cloudflare.
 - **2026-10-20:** el catálogo pasó a leer la Base de Google en vivo (rama `feat/catalogo-desde-sheet`); se verificó el despliegue en Cloudflare con una vista previa; se midieron las fotos (sección 6). Se descartó la pestaña intermedia `Catalogo_Web` y el Worker/panel de fotos.
+
+## Registro 2026-12-10 — Fotos livianas ACTIVADAS en producción
+- Rama `feat/copias-web-activar` (commit `cfec0a0`): unión de `feat/copias-web` con la rama de colores, `COPIAS_WEB = true`, y la precarga de la ficha usa la misma copia que muestra. Detalle en `NOTAS_CORRECCIONES.md` #24.
+- Publicado en producción (despliegue `f53b85d7`) tras la vista previa `31e9ec30`. **Punto de retorno:** `664f00a1` (Cloudflare Pages → Despliegues → Rollback).
+- Verificado en `catalogo.supremenails.co`: 24/24 tarjetas con `web400`, 0 caídas a la original, 0 fallos; `colores.json` y `/api/ciudad` responden 200. Peso medido: original 196 KB, `web800` 15 KB, `web400` 6 KB.
+- Miniaturas del carrito siguen con la original (no tienen respaldo si falla la copia). Pendiente confirmar en un iPhone real.
