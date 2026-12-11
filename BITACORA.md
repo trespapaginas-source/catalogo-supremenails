@@ -156,3 +156,12 @@ El dueño pidió editar las fotos de una carpeta de prueba (12 frascos de gel "S
 - Publicado en producción (despliegue `f53b85d7`) tras la vista previa `31e9ec30`. **Punto de retorno:** `664f00a1` (Cloudflare Pages → Despliegues → Rollback).
 - Verificado en `catalogo.supremenails.co`: 24/24 tarjetas con `web400`, 0 caídas a la original, 0 fallos; `colores.json` y `/api/ciudad` responden 200. Peso medido: original 196 KB, `web800` 15 KB, `web400` 6 KB.
 - Miniaturas del carrito siguen con la original (no tienen respaldo si falla la copia). Pendiente confirmar en un iPhone real.
+
+## Registro 2026-12-10 (noche) — App de fotos cerrada con Cloudflare Access
+- **Qué se hizo:** Zero Trust (plan Free, equipo `purple-bush-6e8f`) en la cuenta de Cloudflare del proyecto. Método de entrada: **One-time PIN** (código al correo); se quitó el método "Cloudflare" que se había creado solo.
+- **Tres reglas reutilizables:** «Equipo fotos – permitir» (tres correos del negocio, sesión 1 mes), «Solo super – permitir» (un correo) y «Fotos publicas – bypass» (Everyone). Los correos están en Cloudflare, **no** en este repo público.
+- **Aplicaciones Access (por ambiente, STAGING y PRODUCCION):** equipo (todo el host), admin (`/admin/*`, solo super) y público (`/fotos/*` y `/miniatura/*`, bypass). La ruta más específica gana.
+- **Verificado en producción (`supreme-nails-captura-fotos-production…workers.dev`):** `/`, `/api/*`, `/admin/*`, `/health` piden sesión (302); `/fotos/*` y `/miniatura/*` siguen abiertas (200). Catálogo: 24/24 fotos cargan.
+- **Efectos a recordar:** `/health` ahora también pide sesión. El cron del Worker no se afecta. Los scripts de mantenimiento que llaman `/admin/*` o `/api/*` necesitarán una **llave de máquina** (service token) — pendiente, se crea cuando se necesite.
+- **Reversión:** borrar la aplicación «Fotos PRODUCCION – equipo» en Zero Trust → Access controls → Applications (un minuto). Las otras dos no molestan.
+- **Límite actual:** Access solo decide quién entra. Los tres usuarios pueden hacer lo mismo dentro de la app de fotos; los roles reales (Super / Admin / General) llegan con el panel.
