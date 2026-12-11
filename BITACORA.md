@@ -275,3 +275,8 @@ El dueño pidió editar las fotos de una carpeta de prueba (12 frascos de gel "S
 ## Registro 2026-12-10 (noche) — Colores de 3 poly gel + propuesta de tablero
 - `colores.json`: +3 entradas (GEL003-SJ73 dorado `#B39B55`, SJ75 fucsia `#A52A6C`, SJ76 rojo `#A8202B`, los 3 `fx:glitter`). Etiquetas de las fotos: Golden/Fushia/Red Sparkle. Tono ajustado a la familia existente (GELMY010-01/-05/-06) porque el valor medido salía oscuro y SJ75/SJ76 casi idénticos. Verificado: 0 colores existentes cambiados. Desplegado SOLO a `prueba`; commit local en `main`, **sin push ni producción hasta OK de Leo**.
 - Tablero de métricas: se presentaron 3 diseños (A resumen, B embudo, C alertas). Pendiente elección de Leo.
+
+## Registro 2026-12-11 — Colores en producción y diseño de tablero elegido
+- OK de Leo: los 3 colores poly gel (GEL003-SJ73/75/76) pasaron a producción. Verificado en catalogo.supremenails.co: `colores.json` con 478 entradas. main = producción.
+- **Decisión de Leo: tablero de métricas = diseño A «Resumen de un vistazo»** (4 cifras del período: visitas, productos abiertos, agregados al carrito, pedidos enviados + listas «más agregados al carrito» y «variantes más pedidas»). Una sola pantalla. La franja de alertas (diseño C) y el embudo (B) quedan como ideas para después; no se construyen sin pedirlo.
+- Pendiente: construirlo cuando haya ~1–2 semanas de datos; roles: Super/Admin ven todo, General versión limitada; tener en cuenta `ficha_agotado`. Pregunta a Cindy por Precio 2 > Precio 1 (44 filas).
