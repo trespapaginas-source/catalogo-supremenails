@@ -339,3 +339,7 @@ El dueño pidió editar las fotos de una carpeta de prueba (12 frascos de gel "S
 - **Panel:** ya lee el color desde el Sheet con respaldo a colores.json (commit en la app de fotos; sin desplegar). 478/478 iguales.
 - Lección: nunca `pkill -f` con un patrón que aparece en el mismo comando (mata la propia terminal); usar `fuser -k PUERTO/tcp`.
 - Pendiente de etapa B: pantalla Color con guardado (endpoint de escritura verificado: confirma que la fila tiene el SKU antes de escribir, solo X–Z, historial y deshacer), luego caché del panel invalidada tras cada escritura.
+
+## Registro 2026-12-12 (3) — Catálogo con color desde el Sheet PUBLICADO en producción (OK de Leo)
+- `feat/color-en-sheet` fusionada a `main` (fast-forward) y desplegada: despliegue `f6da620d` (commit 6541044). **Punto de retorno: despliegue anterior `b8de7e0d`** (commit 6165e9b, idéntico en index.html/colores.json a `main` previo 4852bdc).
+- Verificado en catalogo.supremenails.co: 478 colores desde el Sheet, 478 de respaldo, 788 tarjetas, 38 grupos de color, sin errores de consola. `main` = producción.
