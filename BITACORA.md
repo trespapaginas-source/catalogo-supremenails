@@ -325,3 +325,8 @@ El dueño pidió editar las fotos de una carpeta de prueba (12 frascos de gel "S
 - Auditoría de solo lectura (tienda pública vs Sheet): 514 productos comparables; **506 coinciden con el catálogo**; **8 productos con variantes desfasadas = 143 variantes** (ACRI028 111, GELMY013 23, GEL003 3, PESTA031/032/022/020 1 c/u, DECOR139 1). Ningún producto de una sola variante difiere. Lista: `SHOPIFY_VARIANTES_DESFASADAS_2026-12-11.csv`.
 - El catálogo NO se ve afectado (lee el Sheet, ya con precios de Siigo). Los productos que están en Siigo y no en el Excel de Cindy, pero sí en la base vieja, **se conservan** (instrucción de Leo: no eliminar nada).
 - Shopify es responsabilidad del chat «WEB Shopify»; desde este proyecto solo se audita en lectura.
+
+## Registro 2026-12-11 (noche) — ACRI028 vuelve a 2.500
+- Leo aclaró que el 3.200 de ACRI028 en Siigo fue **solo una prueba**; el precio real es **2.500**. El Sheet lo había recibido con 3.200 (127 filas); se restauró **Precio 1 = 2.500,00** en G76:G202 y se verificó (127/127; 0 otras celdas cambiadas). Precio 2 no se tocó (ya era 2.500).
+- Pendiente de Leo/Cindy: devolver ACRI028 a 2.500 en **Siigo** (si no, la próxima sincronización lo vuelve a subir) y la variante 01 en **Shopify** (única con 3.200). Con esto, el único producto desfasado de Shopify que era por la prueba queda resuelto; quedan 7 productos con variantes desfasadas por cambios reales de Siigo (ver SHOPIFY_VARIANTES_DESFASADAS_2026-12-11.csv, ACRI028 ya no aplica).
+- Lección de método: el cuadro de nombre a veces no recibe el clic; fiable = JS `document.getElementById('t-name-box').focus(); .select()` y luego escribir con `type`.
