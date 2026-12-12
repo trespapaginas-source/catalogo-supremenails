@@ -29,7 +29,7 @@ echo "Archivos de primer nivel que se subirían:"; ls -1 "$TMP" | sed 's/^/  · 
 if [[ "$DESTINO" == "produccion" ]]; then
   [[ $CONFIRMO -eq 1 ]] || { echo "✗ Producción requiere --confirmo (y el OK de Leo)."; exit 1; }
   echo "Punto de retorno: anota el ID del despliegue de producción actual ANTES de seguir:"
-  npx wrangler pages deployment list --project-name catalogo-supremenails --environment production 2>/dev/null | grep Production | head -1 | cut -c1-80
+  npx wrangler pages deployment list --project-name catalogo-supremenails --environment production 2>/dev/null | grep Production | head -1 | cut -c1-80 || true   # sin «|| true», el cierre anticipado de head abortaba el script (pipefail) antes de subir
   npx wrangler pages deploy "$TMP" --project-name catalogo-supremenails --branch main --commit-hash "$(git rev-parse HEAD)" --commit-message "deploy $(git rev-parse --short HEAD)"
 else
   npx wrangler pages deploy "$TMP" --project-name catalogo-supremenails --branch prueba --commit-hash "$(git rev-parse HEAD)" --commit-message "prueba $(git rev-parse --short HEAD)"
