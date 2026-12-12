@@ -712,7 +712,10 @@ const COLUMN_ALIASES = {
   brand:    ['marca'],
   content:  ['contenido'],
   visible:  ['visible en catalogo','disponible_catalogo','disponible catalogo'],
-  soldout:  ['agotado']                       // opcional: «Sí» = agotado (se muestra con sello y sin carrito). Vacío o sin columna = disponible
+  soldout:  ['agotado'],                      // opcional: «Sí» = agotado (se muestra con sello y sin carrito). Vacío o sin columna = disponible
+  colorHex: ['color (hex)'],                  // opcionales: el color de la variante (lo escribe el panel). Sin estas columnas se usa colores.json
+  colorFx:  ['acabado del color'],
+  colorName:['nombre del color']
 };
 const REQUIRED_COLUMNS = ['sku','name','category','price','visible'];
 
@@ -833,6 +836,15 @@ function categoryMeta(raw){
 }
 const META_BY_SLUG = Object.fromEntries(Object.entries(CAT_META).map(([k,m]) => [catSlug(k), m]));
 
+/* ---- color escrito en el Sheet (columnas «Color (hex)», «Acabado del color», «Nombre del color») ----
+   «Color (hex)» lleva el color principal y, si el acabado es de dos tonos o aurora, hasta dos colores más separados por espacio. */
+function parseSheetColor(hexCell, fxCell, nameCell){
+  const hexes = String(hexCell || '').match(/#[0-9a-f]{6}/gi);
+  if(!hexes) return null;
+  const fx = String(fxCell || '').trim().toLowerCase();
+  return {c:hexes[0], c2:hexes[1] || '', c3:hexes[2] || '', fx: COLOR_FX[fx] ? fx : '', n: String(nameCell || '').trim().slice(0,60), l:''};
+}
+
 /* ---- del CSV a la lista de productos visibles ---- */
 function buildCatalog(rows){
   const {row, cols} = locateColumns(rows);
@@ -863,7 +875,8 @@ function buildCatalog(rows){
       brand: prettyName(cell('brand')),
       tipo: prettyName(cell('type')),
       imgs: cols.photos.map(ci => cleanUrl(r[ci])).filter(Boolean),
-      agotado: isYes(cell('soldout'))
+      agotado: isYes(cell('soldout')),
+      col: parseSheetColor(cell('colorHex'), cell('colorFx'), cell('colorName'))
     };
     if(visible){
       if(seen.has(sku)) continue;
@@ -950,6 +963,8 @@ let quitadosAgotados = 0;       // cuántos productos se sacaron del carrito por
 
 function setCatalog(raw){
   RAW = raw;
+  SHEET_COLORS = {};
+  raw.forEach(p=>{ if(p.col) SHEET_COLORS[p.sku] = p.col; });
   const heads = new Map(raw.filter(p=>p.vis === false).map(p=>[p.parent.toUpperCase(), p]));
   PRODUCTS = raw.filter(p=>p.vis !== false).map(p=>({
     ...p,
@@ -1653,7 +1668,8 @@ let modalGroup = null;            // {item, sel}  (sel = índice de la opción e
    del producto (sacado de la foto y de la etiqueta del envase) y, si lo tiene, su acabado: brillo, ojo de gato, dos tonos,
    aurora, perlado o metálico. Las opciones sin color en ese archivo, y los productos cuya variante es un diseño o una
    medida, siguen como antes (foto circular o código). Si colores.json no carga, todo queda como antes. */
-let COLORS = {};                  // sku -> {c, c2, c3, fx, n}
+let COLORS = {};                  // sku -> {c, c2, c3, fx, n}  (desde colores.json: respaldo)
+let SHEET_COLORS = {};            // sku -> igual, desde el Sheet: tiene prioridad sobre colores.json
 const HEX_RE = /^#[0-9a-f]{6}$/i;
 const COLOR_FX = {glitter:'con brillo', gato:'ojo de gato', duo:'dos tonos', aurora:'aurora', perla:'perlado', metal:'metálico'};
 const NOCOLOR_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10.5" r="1.6"/><path d="m4 17 5-4.5 3.5 3 3-2.5 4.5 4"/></svg>';
@@ -1690,7 +1706,10 @@ function colFam(c){
   if(h < 45) return 'Naranjas'; if(h < 70) return 'Amarillos'; if(h < 165) return 'Verdes'; if(h < 255) return 'Azules';
   return 'Morados';
 }
-const optColor = o => COLORS[o.p.sku] || null;
+const optColor = o => {
+  const s = SHEET_COLORS[o.p.sku], j = COLORS[o.p.sku];
+  return s ? (j && j.l ? {...s, l:j.l} : s) : (j || null);     // el Sheet manda; la etiqueta corta «l» sigue viniendo de colores.json
+};
 const optName = o => (optColor(o) || {}).n || '';
 /* `l` (opcional en colores.json) = nombre a mostrar bajo el círculo cuando el código de la variante no dice nada (Bota, Pino…) */
 const optLabel = o => (optColor(o) || {}).l || o.label;
