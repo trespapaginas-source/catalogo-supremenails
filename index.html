@@ -876,7 +876,8 @@ function buildCatalog(rows){
       tipo: prettyName(cell('type')),
       imgs: cols.photos.map(ci => cleanUrl(r[ci])).filter(Boolean),
       agotado: isYes(cell('soldout')),
-      col: parseSheetColor(cell('colorHex'), cell('colorFx'), cell('colorName'))
+      col: parseSheetColor(cell('colorHex'), cell('colorFx'), cell('colorName')),
+      noCol: /^no\s+lleva$/i.test(cell('colorHex'))          // «NO LLEVA»: el panel marcó que esta variante no lleva color (se ignora también el de colores.json)
     };
     if(visible){
       if(seen.has(sku)) continue;
@@ -964,7 +965,8 @@ let quitadosAgotados = 0;       // cuántos productos se sacaron del carrito por
 function setCatalog(raw){
   RAW = raw;
   SHEET_COLORS = {};
-  raw.forEach(p=>{ if(p.col) SHEET_COLORS[p.sku] = p.col; });
+  SHEET_NOCOLOR = new Set();
+  raw.forEach(p=>{ if(p.col) SHEET_COLORS[p.sku] = p.col; if(p.noCol) SHEET_NOCOLOR.add(p.sku); });
   const heads = new Map(raw.filter(p=>p.vis === false).map(p=>[p.parent.toUpperCase(), p]));
   PRODUCTS = raw.filter(p=>p.vis !== false).map(p=>({
     ...p,
@@ -1670,6 +1672,7 @@ let modalGroup = null;            // {item, sel}  (sel = índice de la opción e
    medida, siguen como antes (foto circular o código). Si colores.json no carga, todo queda como antes. */
 let COLORS = {};                  // sku -> {c, c2, c3, fx, n}  (desde colores.json: respaldo)
 let SHEET_COLORS = {};            // sku -> igual, desde el Sheet: tiene prioridad sobre colores.json
+let SHEET_NOCOLOR = new Set();    // skus marcados «NO LLEVA» en el Sheet: sin color aunque colores.json tenga uno
 const HEX_RE = /^#[0-9a-f]{6}$/i;
 const COLOR_FX = {glitter:'con brillo', gato:'ojo de gato', duo:'dos tonos', aurora:'aurora', perla:'perlado', metal:'metálico'};
 const NOCOLOR_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10.5" r="1.6"/><path d="m4 17 5-4.5 3.5 3 3-2.5 4.5 4"/></svg>';
@@ -1707,6 +1710,7 @@ function colFam(c){
   return 'Morados';
 }
 const optColor = o => {
+  if(SHEET_NOCOLOR.has(o.p.sku)) return null;
   const s = SHEET_COLORS[o.p.sku], j = COLORS[o.p.sku];
   return s ? (j && j.l ? {...s, l:j.l} : s) : (j || null);     // el Sheet manda; la etiqueta corta «l» sigue viniendo de colores.json
 };
