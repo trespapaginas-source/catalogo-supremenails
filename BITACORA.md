@@ -423,3 +423,9 @@ El dueño pidió editar las fotos de una carpeta de prueba (12 frascos de gel "S
 
 ## Registro 2026-12-14 (15) — PUBLICADO en producción: catálogo con «Grupo» y miniaturas
 - Con OK de Leo. Rama feat/grupo-columna fusionada a main (commit cf0c26d) y publicada con tools/desplegar.sh produccion. **Punto de retorno:** despliegue de producción anterior a94a289b-0f2d-43e9-834a-f4efd589d32a (commit e340f4e).
+
+## Registro 2026-12-14 (16) — Panel simplificado (SOLO local/pruebas, sin publicar): agrupa por «Grupo» y sin Color
+- **Server (`src/lib/panel.ts`):** lee la columna AA «Grupo» con la misma regla del catálogo (solo si la fila no tiene un padre distinto); clave `g-…`; el nombre del producto es el del grupo. En la copia de pruebas: 998 → 597 productos (32 grupos: Charlotte 108, Kinails 85, Miracle 70, Funchang 36…).
+- **Cliente:** sin pestaña Color (solo Productos y Galería), `canColor()` falso (sin interruptores ni «Fotos y color»), sin chip «Sin color», sin clave interna `g-…` en el subtítulo, «N variantes» con singular/plural correcto.
+- **Probado** en copia de pruebas (entorno confirmado `pruebas-copia`, solo lecturas; refrescada con el Sheet real de hoy): lista agrupada, ficha de Charlotte con sus 108 variantes. Servidor de pruebas cerrado; no se escribió nada.
+- **Pendiente:** OK de Leo para publicar el Worker. Galería sigue mostrando variantes sueltas (agrupar en una siguiente vuelta). Luego: versión de escritorio, etapa C (fotos en bloque), D (agotado/ocultar, incl. en bloque).
