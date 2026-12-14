@@ -398,3 +398,11 @@ El dueño pidió editar las fotos de una carpeta de prueba (12 frascos de gel "S
 - **Reglas del grupo:** el catálogo y el panel deben agrupar por `Grupo` si tiene valor, si no por «Código padre». Cada variante conserva su SKU, precio, fotos y carrito. Para corregir un producto mal agrupado basta cambiar su celda de Grupo.
 - **Cosmético pendiente:** nombres de grupo con singular/plural mezclado («SEMIPERMANENTE KINAILS» vs «SEMIPERMANENTES CHARLOTTE»); editables en el Sheet.
 - **Pendiente:** (1) catálogo lee `Grupo` y muestra un producto con círculos de color (rama aparte + preview, publicar solo con OK); (2) panel: Color/Galería agrupados por producto; (3) colores sugeridos desde la foto y aprobados en bloque; (4) quitar el interruptor «Color de referencia»; (5) versión de escritorio.
+
+## Registro 2026-12-14 (12) — Catálogo lee la columna «Grupo» (rama `feat/grupo-columna`, SOLO en prueba)
+- **Qué hace:** una fila con «Grupo» y sin «Código padre» propio pasa a ser opción de un solo producto (ej. «Semipermanentes Charlotte», 108 opciones). Si la fila ya tiene un padre distinto, manda el padre. Sin columna Grupo, el catálogo funciona igual que antes.
+- **Detalles:** clave interna `g-…` oculta en tarjeta y ficha (al elegir una variante se ve su SKU real); la etiqueta de cada opción es lo que su nombre trae de más (004, REGINA, TRANSPARENTE) sin palabras comunes (p. ej. «8 ml»); carrito/precio/foto siguen por SKU; caché subió a v3.
+- **Probado (local, 375 px, datos reales del Sheet):** Semipermanentes pasó de 415 a 76 tarjetas; 29 grupos nuevos con 412 variantes, 0 SKU duplicados; abrir Charlotte, elegir 008 → «Semipermanentes Charlotte 008», agregar al carrito (queda SEMICH008). Los grupos viejos (ACET002) conservan su código. Los 501 de consola son el servidor local sin POST (analítica), no un fallo.
+- **Publicado en PRUEBA:** https://prueba.catalogo-supremenails.pages.dev (commit de la rama). Producción NO se tocó (sigue sin catalogCache_v3).
+- **Límite conocido:** mientras las variantes no tengan color, los grupos grandes muestran la lista de códigos (sin círculos ni buscador). Al capturar colores (≥60 % del grupo) el modal cambia solo a círculos con buscador, familias y «Por color».
+- **Pendiente:** OK de Leo para fusionar a main y publicar; panel agrupado (Color/Galería); capturar colores en bloque.
