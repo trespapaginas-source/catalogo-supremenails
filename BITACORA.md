@@ -429,3 +429,8 @@ El dueño pidió editar las fotos de una carpeta de prueba (12 frascos de gel "S
 - **Cliente:** sin pestaña Color (solo Productos y Galería), `canColor()` falso (sin interruptores ni «Fotos y color»), sin chip «Sin color», sin clave interna `g-…` en el subtítulo, «N variantes» con singular/plural correcto.
 - **Probado** en copia de pruebas (entorno confirmado `pruebas-copia`, solo lecturas; refrescada con el Sheet real de hoy): lista agrupada, ficha de Charlotte con sus 108 variantes. Servidor de pruebas cerrado; no se escribió nada.
 - **Pendiente:** OK de Leo para publicar el Worker. Galería sigue mostrando variantes sueltas (agrupar en una siguiente vuelta). Luego: versión de escritorio, etapa C (fotos en bloque), D (agotado/ocultar, incl. en bloque).
+
+## Registro 2026-12-14 (17) — PUBLICADO en producción: panel agrupado por «Grupo» y sin Color
+- Con OK de Leo («siga adelante con mucho cuidado»). Worker de fotos **2eba529a-7f99-4f1a-a08b-f1ffcb1bbec7** (commit a0ce8a9). **Punto de retorno:** 584dff55-fd68-4083-a0ef-3ef2077952cf.
+- **Verificado en producción** (sesión de Leo, solo lecturas): entorno `production`, rol super, 597 productos, pestañas Productos y Galería, Charlotte con 108 variantes, sin banner de pruebas. `/panel`, `/api/panel/datos`, `/api/panel/yo` y POST `/api/panel/color` sin sesión → 302 a Access. Catálogo 200.
+- **Pendiente:** versión de escritorio (2–3 propuestas visuales primero), etapa C (fotos en bloque), D (agotado/ocultar, también en bloque), Galería agrupada.
