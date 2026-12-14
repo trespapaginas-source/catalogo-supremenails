@@ -339,7 +339,7 @@ body.has-cart-bar{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
 .mopt{position:relative;width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;padding:2px 0 0;background:none;border:0;-webkit-tap-highlight-color:transparent}
 .mopt:focus-visible{outline:2px solid #d19abb;outline-offset:3px;border-radius:12px}
 .mopt-th{display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:#fff;overflow:hidden;box-shadow:0 0 0 1px #ecdde6;transition:box-shadow .2s ease,transform .15s ease}
-.mopt-th img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.08)}
+.mopt-th img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.25)}   /* zoom del 25 %: da foco al producto en la miniatura */
 .mopt-th img.is-logo,.mopt-th.is-placeholder img{width:50%;height:auto;opacity:.4;transform:none}
 .mopt:hover .mopt-th{box-shadow:0 0 0 1px #dfc0d1,0 0 0 4px #f7e9f0}
 .mopt:active .mopt-th{transform:scale(.94)}
@@ -1676,7 +1676,7 @@ function openProductModal(sku, groupId){
 /* ---------- Ficha de un producto con variantes ----------
    Sin opción elegida se ve la foto del producto; al elegir una cambian foto, código, nombre y precio, y el botón del
    carrito agrega ESA variante (cada una conserva su SKU real). Tocar de nuevo la opción vuelve a la foto del producto. */
-const MINIATURAS_HASTA = 12;      // hasta aquí cada opción lleva una foto pequeña; con más, solo el código (menos descargas pesadas)
+const MINIATURAS_HASTA = 9999;    // toda opción lleva su foto pequeña (las miniaturas son copias web livianas y se cargan al desplazarse)
 const modalOptions = document.getElementById('modalOptions');
 let modalGroup = null;            // {item, sel}  (sel = índice de la opción elegida, -1 ninguna)
 
@@ -1733,7 +1733,7 @@ const optName = o => (optColor(o) || {}).n || '';
 /* `l` (opcional en colores.json) = nombre a mostrar bajo el círculo cuando el código de la variante no dice nada (Bota, Pino…) */
 const optLabel = o => (optColor(o) || {}).l || o.label;
 const optTitle = o => optLabel(o) + (optName(o) && optName(o) !== optLabel(o) ? ' · ' + optName(o) : '');
-const isColorGroup = it => { const k = it.options.filter(optColor).length; return k >= 2 && k >= it.options.length * 0.6; };
+const isColorGroup = it => false;   // los círculos de color se retiraron: todas las variantes se muestran con su foto en miniatura (el código de color queda sin uso)
 function swatchHtml(col){
   if(!col) return `<span class="mopt-th sw is-nocolor">${NOCOLOR_ICON}</span>`;
   let fx = col.fx; if(fx === 'aurora' && !col.c2) fx = 'perla';
@@ -1754,9 +1754,10 @@ function photoOptionsHtml(it){
   const tiles = it.options.map((o,i)=>{
     const img = o.p.imgs[0];
     const th = pics ? `<span class="mopt-th">${img ? `<img src="${escapeHtml(photoSrc(img, 400))}"${origAttr(img, 400)} alt="" loading="lazy" decoding="async" width="96" height="96">` : '<img class="is-logo" src="assets/logo-suprema.png" alt="">'}</span>` : '';
-    return `<li><button class="mopt${pics ? '' : ' is-code'}${o.p.agotado ? ' is-out' : ''}" type="button" data-i="${i}" aria-pressed="false" aria-label="Opción ${escapeHtml(o.label)}"><span class="mopt-ck">${CHECK_ICON}</span>${th}<span class="mopt-lb">${escapeHtml(o.label)}</span></button></li>`;
+    return `<li><button class="mopt${pics ? '' : ' is-code'}${o.p.agotado ? ' is-out' : ''}" type="button" data-i="${i}" aria-pressed="false" data-q="${escapeHtml(normalize(o.label + ' ' + o.p.sku + ' ' + o.p.name))}" aria-label="Opción ${escapeHtml(o.label)}"><span class="mopt-ck">${CHECK_ICON}</span>${th}<span class="mopt-lb">${escapeHtml(o.label)}</span></button></li>`;
   }).join('');
-  return `<div class="mopt-head"><b>Opciones · ${n}</b><span id="moptState">Elige una opción</span></div>`
+  const find = n > 24 ? `<div class="mopt-tools"><label class="mopt-search" for="moptFind"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4" stroke-linecap="round"/></svg><input id="moptFind" type="search" autocomplete="off" placeholder="Buscar por número o nombre" aria-label="Buscar opción"></label></div>` : '';
+  return `<div class="mopt-head"><b>Opciones · ${n}</b><span id="moptState">Elige una opción</span></div>${find}`
     + `<div class="mopt-wrap${n > 12 ? ' is-long' : ''}" id="moptWrap"><ul class="mopt-grid ${pics ? 'has-pics' : 'only-codes'}" id="moptGrid" role="group" aria-label="Opciones del producto">${tiles}</ul></div>`
     + (n > 12 ? '<p class="mopt-foot" id="moptFoot" hidden>Desliza para ver todas las opciones</p>' : '');
 }
@@ -1871,7 +1872,18 @@ modalOptions.addEventListener('click', e=>{
   if(fm){ moptView.fam = fm.dataset.fam; modalOptions.querySelectorAll('.mopt-fam').forEach(x=>x.setAttribute('aria-pressed', x === fm)); drawColorGrid(); return; }
   if(b) selectOption(+b.dataset.i);
 });
-modalOptions.addEventListener('input', e=>{ if(e.target.id === 'moptSearch'){ moptView.q = e.target.value; drawColorGrid(); } });
+modalOptions.addEventListener('input', e=>{
+  if(e.target.id === 'moptSearch'){ moptView.q = e.target.value; drawColorGrid(); }
+  if(e.target.id === 'moptFind'){                                   // búsqueda en la lista de fotos: oculta lo que no coincide
+    const q = normalize(e.target.value.trim()); let hay = 0;
+    modalOptions.querySelectorAll('#moptGrid li').forEach(li=>{ const b = li.querySelector('button'); const ok = !q || (b && b.dataset.q.includes(q)); li.hidden = !ok; if(ok) hay++; });
+    let none = document.getElementById('moptNone');
+    if(!hay && !none){ none = document.createElement('p'); none.id = 'moptNone'; none.className = 'mopt-foot'; none.textContent = 'Ninguna opción coincide con tu búsqueda.'; document.getElementById('moptWrap').after(none); }
+    if(none) none.hidden = !!hay;
+    document.getElementById('moptGrid').scrollTop = 0;
+    if(moptUpd) moptUpd();
+  }
+});
 
 /* nombre del color al pasar el mouse o enfocar con teclado (en el celular lo muestra la línea «Elegida») */
 const moptTip = document.createElement('div');
