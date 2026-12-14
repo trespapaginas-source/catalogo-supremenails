@@ -420,3 +420,6 @@ El dueño pidió editar las fotos de una carpeta de prueba (12 frascos de gel "S
 - **Hecho (rama `feat/grupo-columna`, solo PRUEBA):** `isColorGroup` ahora siempre es falso (modo círculos retirado); `MINIATURAS_HASTA` = 9999 (toda opción lleva foto; antes pasadas 12 salía solo el código); zoom de la miniatura 1.08 → 1.25; en listas de más de 24 opciones aparece un buscador por número o nombre. Probado a 375 px con Charlotte (108): miniaturas con zoom, buscar «047» deja 1, elegirla → SEMICH047.
 - **Consecuencia:** ya no hace falta capturar colores. Los 328 colores escritos en la columna X del Sheet quedan guardados pero sin uso (inofensivos; el panel de color ya no es prioridad). El interruptor «Color de referencia» y la cola de Color del panel pierden sentido.
 - **Pendiente:** OK de Leo para publicar a producción; decidir qué hacer con la pestaña Color del panel; panel agrupado por producto (Galería/Productos).
+
+## Registro 2026-12-14 (15) — PUBLICADO en producción: catálogo con «Grupo» y miniaturas
+- Con OK de Leo. Rama feat/grupo-columna fusionada a main (commit cf0c26d) y publicada con tools/desplegar.sh produccion. **Punto de retorno:** despliegue de producción anterior a94a289b-0f2d-43e9-834a-f4efd589d32a (commit e340f4e).
