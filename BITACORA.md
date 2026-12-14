@@ -434,3 +434,15 @@ El dueño pidió editar las fotos de una carpeta de prueba (12 frascos de gel "S
 - Con OK de Leo («siga adelante con mucho cuidado»). Worker de fotos **2eba529a-7f99-4f1a-a08b-f1ffcb1bbec7** (commit a0ce8a9). **Punto de retorno:** 584dff55-fd68-4083-a0ef-3ef2077952cf.
 - **Verificado en producción** (sesión de Leo, solo lecturas): entorno `production`, rol super, 597 productos, pestañas Productos y Galería, Charlotte con 108 variantes, sin banner de pruebas. `/panel`, `/api/panel/datos`, `/api/panel/yo` y POST `/api/panel/color` sin sesión → 302 a Access. Catálogo 200.
 - **Pendiente:** versión de escritorio (2–3 propuestas visuales primero), etapa C (fotos en bloque), D (agotado/ocultar, también en bloque), Galería agrupada.
+
+## Registro 2026-12-14 (18) — Panel de escritorio (opción A) hecho y probado SOLO local (sin publicar)
+- Leo dijo «continua» sin elegir: se tomó la opción A recomendada (menú lateral + lista y ficha lado a lado). Maquetas A/B/C en el lienzo de Claude (https://claude.ai/artifact/42SDMjbzqNzxiF786UvmdF).
+- **Qué hace (≥1180 px de ancho):** menú lateral fijo con marca; lista de productos (sticky, con scroll propio, conserva su posición) y ficha del producto al lado, con la fila elegida resaltada; hojas (categoría, historial, detalle) como panel lateral derecho; Galería en cuadrícula adaptable; barras flotantes reposicionadas. Debajo de 1180 px queda el diseño móvil de siempre.
+- **Archivos:** `panel/escritorio.css` (nuevo, se inserta antes de `</style>`), bloque «Escritorio» al final de `scripts/construir-panel.py` (`isWide`, `mdHtml`, clase `wide` en `body`, resalte `.cur`, marca `.nbrand`).
+- **Probado** en `pruebas-copia` (entorno confirmado, solo lecturas) a 1440, 1180, 1100 y 375 px: sin desbordes horizontales; nombres largos y 108 variantes bien; móvil intacto. Servidor cerrado.
+- **Pendiente:** OK de Leo para publicar el Worker (retorno: 2eba529a-7f99-4f1a-a08b-f1ffcb1bbec7). Tablet (<1180) usa el diseño móvil. Reglas de calidad añadidas a CLAUDE.md (sin commit).
+
+## Registro 2026-12-14 (19) — PUBLICADO en producción: panel de escritorio (opción A)
+- Con OK de Leo. Worker de fotos **4d35f92c-9a37-4abe-8dc9-b0f150ce2485** (commit 2148cea). **Punto de retorno:** 2eba529a-7f99-4f1a-a08b-f1ffcb1bbec7.
+- **Verificado en producción** (sesión de Leo, solo lecturas, ventana de 1685 px): entorno `production`, rol super, 597 productos, clase `wide` activa, lista+ficha, menú Productos/Galería, sin desborde horizontal. `/panel`, `/api/panel/datos`, `/api/panel/yo` y POST `/api/panel/color` sin sesión → 302 a Access.
+- **Siguiente:** etapa C (subir fotos en bloque desde el panel), luego D (agotado/ocultar, también en bloque) y E (retirar la app vieja). Pendientes sueltos: prueba reversible del panel con Leo, copia externa de fotos, tablet (<1180 px), Galería agrupada.

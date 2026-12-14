@@ -14,6 +14,18 @@ Cuando el usuario dé una orden de diseño/UX/UI, **no implementar la solución 
 
 Esta regla aplica a cualquier pedido de UI/UX en este proyecto (catálogo, tarjetas, controles, navegación, tipografía, etc.), no solo a los mencionados arriba.
 
+## Reglas de calidad de interfaz (obligatorias, siempre activas)
+
+Estas normas valen para TODAS las tareas futuras (catálogo, panel, maquetas). No esperar a que el usuario pida los controles de calidad: hacerlos siempre.
+
+1. **Nunca entregar interfaces con elementos superpuestos, cortados, desalineados o desbordados.**
+2. **Priorizar diseños responsivos, flexibles y proporcionales.** Evitar dimensiones rígidas innecesarias (anchos/altos fijos en px, columnas fijas): usar `minmax()`, `auto-fill`/`auto-fit`, `flex-wrap`, `min-width: 0`, `clamp()`, porcentajes y `fr`.
+3. **Mantener consistencia entre datos, contadores, filtros, etiquetas y estados.** Un contador debe salir de la misma lista que cuenta (con los filtros aplicados), y una etiqueta como «Con foto» no puede contradecir un «1 sin foto» del mismo producto.
+4. **Comprobar que nombres largos, cantidades variables y contenido real no rompan los componentes** (ej. 108 variantes, nombres de 60 caracteres, 0 resultados, 1 solo elemento). Probar con datos reales, no solo con los ejemplos cómodos.
+5. **Respetar el diseño existente y sus convenciones.** No introducir refactorizaciones ni cambios ajenos a la tarea.
+6. **Corregir las causas raíz, no aplicar parches visuales temporales.** Si algo se desborda, arreglar el layout que lo permite, no recortarlo con `overflow: hidden` ni achicar la letra.
+7. **Antes de terminar cada tarea**, revisar visualmente los cambios cuando sea posible (varios anchos: móvil ~375 px, tablet, escritorio) y ejecutar las verificaciones pertinentes (build, tipos, pruebas disponibles). Decir explícitamente qué se verificó y qué no se pudo verificar.
+
 ## Otras referencias del proyecto
 
 - [BITACORA.md](BITACORA.md) — contexto completo del proyecto: fuente de datos oficial (Google Sheet "BASE PRODUCTOS SUPREME NAILS"), fotos en R2, plan acordado, decisiones abiertas y estado de Cloudflare/GitHub. **Leer primero al retomar el trabajo en otro computador.**
