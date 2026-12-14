@@ -675,8 +675,8 @@ const SHEET_ID = '1IFC2DnsP6_4mmy7uA76qCl4f3-SisPxRGg0Gq6nOQM8';
 const SHEET_GID = '1138861653';   // pestaña «Lis-de-Pro-y-Ser» (si se borra y recrea la pestaña, cambia este número)
 const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/export?format=csv&gid=' + SHEET_GID;
 const WHATSAPP_NUMBER = '573244156023';
-const CACHE_KEY = 'catalogCache_v2';          // v2: las filas guardan «Código padre» y «Variante»
-const OLD_CACHE_KEYS = ['catalogCache_v1'];
+const CACHE_KEY = 'catalogCache_v3';          // v3: las filas guardan «Grupo» (productos sueltos que se muestran como uno solo)
+const OLD_CACHE_KEYS = ['catalogCache_v1','catalogCache_v2'];
 
 const normalize = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 
@@ -704,6 +704,7 @@ function parseCSV(text){
 const COLUMN_ALIASES = {
   sku:      ['codigo unico (sku)','sku','codigo unico'],
   parent:   ['codigo padre'],
+  group:    ['grupo'],                        // opcional: junta productos sueltos (cada uno con su SKU y «Código padre» propio) como variantes de un solo producto
   variant:  ['variante'],
   name:     ['nombre'],
   category: ['categoria'],
@@ -845,6 +846,9 @@ function parseSheetColor(hexCell, fxCell, nameCell){
   return {c:hexes[0], c2:hexes[1] || '', c3:hexes[2] || '', fx: COLOR_FX[fx] ? fx : '', n: String(nameCell || '').trim().slice(0,60), l:''};
 }
 
+/* clave estable de un «Grupo» (no choca con ningún código de producto) */
+const groupKey = g => 'g-' + normalize(g).replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+
 /* ---- del CSV a la lista de productos visibles ---- */
 function buildCatalog(rows){
   const {row, cols} = locateColumns(rows);
@@ -859,15 +863,17 @@ function buildCatalog(rows){
     // Solo se muestra si está marcado «Sí» Y tiene al menos un «Enlace foto»: si un código se cambia y la foto
     // queda desconectada, el producto se oculta en vez de salir con el logo de reemplazo.
     const visible = isYes(cell('visible')) && cols.photos.some(ci => cleanUrl(r[ci]));
-    const parent = cell('parent') || sku;                                 // sin «Código padre» cada fila es su propio producto
+    const parentCell = cell('parent');
+    const grupo = (!parentCell || parentCell.toUpperCase() === sku.toUpperCase()) ? cell('group') : '';   // «Grupo» solo aplica a productos sueltos; si ya tiene un padre distinto, manda el padre
+    const parent = grupo ? groupKey(grupo) : (parentCell || sku);          // sin «Código padre» ni «Grupo» cada fila es su propio producto
     const variante = cell('variant');
-    const isHead = !variante && parent.toUpperCase() === sku.toUpperCase();
+    const isHead = !grupo && !variante && parent.toUpperCase() === sku.toUpperCase();
     if(!visible && !isHead) continue;                                      // una fila no visible solo importa si es el «padre» del grupo
     if(!/^[\w.\-]+$/.test(sku)){ if(visible) console.warn('[catálogo] SKU ignorado por caracteres no válidos:', sku); continue; }
     const nameRaw = cell('name');
     if(!nameRaw) continue;
     const item = {
-      sku, parent, variante,
+      sku, parent, variante, grupo,
       name: prettyName(nameRaw),
       catRaw: cell('category'),
       price: parsePrice(cell('price')),
@@ -951,10 +957,10 @@ const Track = (()=>{
 })();
 
 function readCache(){
-  try{ const c = JSON.parse(ls.get(CACHE_KEY)); return c && c.v === 2 && Array.isArray(c.products) && c.products.length ? c.products : null; }
+  try{ const c = JSON.parse(ls.get(CACHE_KEY)); return c && c.v === 3 && Array.isArray(c.products) && c.products.length ? c.products : null; }
   catch{ return null; }
 }
-const writeCache = products => ls.set(CACHE_KEY, JSON.stringify({v:2, t:Date.now(), products}));
+const writeCache = products => ls.set(CACHE_KEY, JSON.stringify({v:3, t:Date.now(), products}));
 
 /* Solo en pruebas (localhost / *.pages.dev): ?agotados=SKU1,SKU2 simula productos agotados sin tocar el Sheet. En producción no hace nada. */
 const SIMULA_AGOTADOS = /^(localhost|[\w-]+\.pages\.dev|[\w-]+\.[\w-]+\.pages\.dev)$/.test(location.hostname)
@@ -1003,7 +1009,7 @@ function setCatalog(raw){
    aporta el título y la foto de la tarjeta; las demás son las opciones del selector. Reglas acordadas con el dueño:
    - se muestra el producto si al menos una fila del grupo tiene «Sí»; el selector solo lista las filas con «Sí»;
    - con menos de 2 opciones visibles no hay selector: sale la tarjeta normal de esa fila (la variante, o el padre si es la única). */
-const isHeadRow = p => !p.variante && p.parent.toUpperCase() === p.sku.toUpperCase();
+const isHeadRow = p => !p.grupo && !p.variante && p.parent.toUpperCase() === p.sku.toUpperCase();
 const STOP_WORDS = new Set(['de','del','al','con','y','por','para','a','en','x','el','la','los','las']);
 
 /* parte común de los nombres (palabras iguales desde el inicio), sin conectores sueltos al final */
@@ -1019,17 +1025,25 @@ function commonTitle(names){
 }
 const sameValue = vals => vals.length && vals.every(v=>v === vals[0]) ? vals[0] : '';
 
+/* etiqueta de una variante de un «Grupo»: lo que su nombre trae de más respecto al nombre del grupo (004, REGINA, TRANSPARENTE…); si no queda nada, la parte numérica del SKU */
+function groupLabel(o, common){
+  const tok = t => normalize(t).replace(/s$/,'');
+  const base = new Set(o.grupo.split(/\s+/).map(tok));
+  const rest = o.name.split(/\s+/).filter(t=>!base.has(tok(t)) && !common.has(tok(t))).join(' ');
+  return o.variante || rest || o.sku.replace(/^[A-Za-z]+/,'') || o.sku;
+}
 function groupItem(parent, head, opts){
-  const label = o => o.variante || o.sku.replace(new RegExp('^' + parent.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + '[-_.]?', 'i'), '') || o.sku;
+  const common = opts[0].grupo && opts.length > 1 ? new Set(opts[0].name.split(/\s+/).map(t=>normalize(t).replace(/s$/,'')).filter(t=>opts.every(o=>o.name.split(/\s+/).some(w=>normalize(w).replace(/s$/,'') === t)))) : new Set();   // palabras que traen todos (p. ej. «8 ml»): no distinguen una variante de otra
+  const label = o => o.grupo ? groupLabel(o, common) : (o.variante || o.sku.replace(new RegExp('^' + parent.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + '[-_.]?', 'i'), '') || o.sku);
   const options = opts.map(p=>({p, label: label(p)}));
-  let title = head ? head.name : commonTitle(opts.map(o=>o.name));
-  if(!head && title.split(/\s+/).length < 2) title = opts[0].name;           // sin parte común útil: el nombre de la primera variante
+  let title = head ? head.name : (opts[0].grupo ? prettyName(opts[0].grupo) : commonTitle(opts.map(o=>o.name)));
+  if(!head && !opts[0].grupo && title.split(/\s+/).length < 2) title = opts[0].name;           // sin parte común útil: el nombre de la primera variante
   const cover = head && head.imgs.length ? head.imgs : (opts.find(o=>o.imgs.length) || {imgs:[]}).imgs;
   const prices = opts.map(o=>o.price).filter(Boolean);
   const price = prices.length ? Math.min(...prices) : 0;
   const src = head || {brand: sameValue(opts.map(o=>o.brand)), tipo: sameValue(opts.map(o=>o.tipo))};
   return {
-    kind:'group', id: parent, cat: opts[0].cat, catRaw: opts[0].catRaw,
+    kind:'group', id: parent, code: opts[0].grupo ? '' : parent, cat: opts[0].cat, catRaw: opts[0].catRaw,
     agotado: opts.every(o=>o.agotado),
     title, imgs: cover, img: cover[0] || '',
     price, priceFrom: new Set(prices).size > 1,
@@ -1193,13 +1207,13 @@ function cardHtml(p, {group=false}={}){
     ? `<div class="photo"><img src="${escapeHtml(photoSrc(p.img, 400))}"${origAttr(p.img, 400)} alt="${escapeHtml(p.name)}" loading="lazy" decoding="async" width="400" height="400">${tag}${out ? '<span class="card-sold">Agotado</span>' : ''}</div>`
     : `<div class="photo is-placeholder is-ready"><img src="assets/logo-suprema.png" alt="">${tag}${out ? '<span class="card-sold">Agotado</span>' : ''}</div>`;
   const id = group ? `data-group="${escapeHtml(p.sku)}"` : `data-sku="${p.sku}"`;
-  return `<article class="card${out ? ' is-out' : ''}" ${id}>${addBtn}${photo}<div class="info"><span class="code-row"><span class="code">${escapeHtml(p.sku)}</span></span><h2 class="name">${escapeHtml(p.name)}</h2><p class="size">${escapeHtml(p.medida)}</p><span class="price${out ? ' is-out' : ''}">${price}</span></div></article>`;
+  return `<article class="card${out ? ' is-out' : ''}" ${id}>${addBtn}${photo}<div class="info">${(p.code ?? p.sku) ? `<span class="code-row"><span class="code">${escapeHtml(p.code ?? p.sku)}</span></span>` : ''}<h2 class="name">${escapeHtml(p.name)}</h2><p class="size">${escapeHtml(p.medida)}</p><span class="price${out ? ' is-out' : ''}">${price}</span></div></article>`;
 }
 
 /* una tarjeta del listado: una fila normal o un producto con variantes */
 function itemCardHtml(it){
   if(it.kind === 'row') return cardHtml(it.p);
-  return cardHtml({sku:it.id, name:it.title, img:it.img, medida:it.medida, price:it.price, priceFrom:it.priceFrom, nOpts:it.options.length, agotado:it.agotado}, {group:true});
+  return cardHtml({sku:it.id, code:it.code, name:it.title, img:it.img, medida:it.medida, price:it.price, priceFrom:it.priceFrom, nOpts:it.options.length, agotado:it.agotado}, {group:true});
 }
 
 /* ---------- Listado de una categoría: paginado ----------
@@ -1630,6 +1644,7 @@ function fillModal(d, animate){
   modalThumbs.innerHTML = multi ? d.imgs.map((u,k)=>`<button type="button" data-i="${k}" aria-label="Ver foto ${k+1}"><img src="${escapeHtml(photoSrc(u, 400))}"${origAttr(u, 400)} alt="" loading="lazy"></button>`).join('') : '';
   showGalleryImage(animate);
   document.getElementById('modalCode').textContent = d.code;
+  document.getElementById('modalCode').parentElement.style.display = d.code ? '' : 'none';
   document.getElementById('modalName').textContent = d.name;
   document.getElementById('modalSize').textContent = d.medida || '';
   const catLabel = normalize((catBySlug[d.cat]||{}).label);
@@ -1795,7 +1810,7 @@ function showGroupView(animate){
   const cover = it.imgs;
   fillModal(o
     ? {code:o.sku, name:o.name, medida:o.medida, brand:o.brand, tipo:o.tipo, cat:o.cat, price:o.price, imgs:o.imgs.length ? o.imgs : cover, out:o.agotado}
-    : {code:it.id, name:it.title, medida:it.medida, brand:it.brand, tipo:it.tipo, cat:it.cat, price:it.price, priceFrom:it.priceFrom, imgs:cover, out:it.agotado}, animate);
+    : {code:it.code, name:it.title, medida:it.medida, brand:it.brand, tipo:it.tipo, cat:it.cat, price:it.price, priceFrom:it.priceFrom, imgs:cover, out:it.agotado}, animate);
   modalOverlay.dataset.sku = o ? o.sku : '';
   if(o) Track.ev(o.agotado ? 'ficha_agotado' : 'ficha', o.sku); else Track.ev('grupo', it.id);
   setModalCartState(o ? cart.has(o.sku) : false, !o, o ? o.agotado : it.agotado);
