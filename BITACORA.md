@@ -489,3 +489,11 @@ El dueño pidió editar las fotos de una carpeta de prueba (12 frascos de gel "S
 - La sesión de la aplicación de Access dura 24 h (leído en el panel de Cloudflare, sin cambios): entrar directo dentro de ese plazo es normal; para salir hay que usar Cerrar sesión.
 - Publicado: Worker e0403dec (retorno a9a816c3). Verificado: rutas sin sesión → 302, foto real 200, catálogo 200, panel carga como Super con el código nuevo.
 - Pendiente: Leo prueba Cerrar sesión real (debe pedir correo al abrir /panel en otra pestaña).
+
+## (26) 2026-12-16 — Páginas de error publicadas (catálogo 404 + panel)
+- Elegido por Leo: B (con ayuda) para el catálogo y C (tarjeta con código) para el panel.
+- Catálogo: `404.html` (la dirección inexistente ahora responde 404 real, antes 200). El catálogo navega por `#`, así que no se rompe ningún enlace. Despliegue Pages 5fe7ecb6 (retorno 7140f3b9). `tools/desplegar.sh` incluye 404.html.
+- Panel (Worker f8db36c4, retorno e0403dec): `src/lib/paginasError.ts`. Solo para navegaciones en el navegador (Accept text/html, GET, fuera de /api /fotos /miniatura /admin): 404, 403 de /revision para General y 500 con código y botón Reintentar. La API y las imágenes siguen en JSON/texto. Texto escapado.
+- Verificado en producción: catálogo 404 con la marca, `/`, `/panel`, `/admin`, colores y eventos igual; Worker sin sesión → 302; foto real 200; panel 404 como Super: 404 con la página nueva (y 404 «Not found» para JSON).
+- Pruebas: 18 automáticas (`npm test`) + 126 de roles.
+- NO verificado: la página 500 con un fallo real en producción (solo con un ejemplo); iPhone/tablet.
