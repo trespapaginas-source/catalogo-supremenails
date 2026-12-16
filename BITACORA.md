@@ -463,3 +463,9 @@ El dueño pidió editar las fotos de una carpeta de prueba (12 frascos de gel "S
 - Producción: despliegue Pages 7140f3b9 (commit ed9f32b). Punto de retorno: c19f5014 (el anterior).
 - Nombre propio limpio (que quede en la barra) solo con dominio nuevo en Cloudflare (~10 USD/año): decisión pendiente de Leo.
 - Roles: probados por simulación local (`ROL_LOCAL_PRUEBA`, solo fuera de producción): Super/Admin/General correctos en servidor y pantalla.
+
+## (22) 2026-12-16 — Menú de cuenta del panel publicado
+- Panel: botón con inicial + rol (celular) y tarjeta de usuario al pie del menú lateral (escritorio) abren una hoja con correo, rol y qué puede/no puede hacer, Historial y Revisión (solo Super/Admin), ayuda corta y «Cerrar sesión» (salida oficial de Cloudflare Access `/cdn-cgi/access/logout`; avisa si hay fotos sin subir).
+- `/revision` ahora responde 403 a General. Probado con Super/Admin/General en la copia de pruebas (375 y 1440 px).
+- Publicado: Worker versión 3f6e3357 (punto de retorno ec497017). Verificado en producción (solo lectura): rol Super, 597 productos, sin desborde.
+- Pendiente: probar «Cerrar sesión» real con Leo; aviso de sesión vencida; gestión de personas/roles desde el panel (decisión aparte).
