@@ -483,3 +483,9 @@ El dueño pidió editar las fotos de una carpeta de prueba (12 frascos de gel "S
 - Punto de retorno: 3f6e3357. (Comando: npx wrangler rollback 3f6e3357-c9b3-4703-bb29-3dd81377f9ba --env production)
 - Verificado en producción (solo lectura): sin sesión todas las rutas del panel, /revision, /admin/* y las APIs → login (302); con X-Requested-With → 401. /fotos/estado/no-disponibles.json, objetivos-fotos.json y estado/errores/* → 404 (antes eran públicos); una foto real sigue 200. Como Super: panel con 597 productos, menú de cuenta con Registro de errores, app vieja y su lista (1975) cargan. Catálogo 200 y /panel redirige.
 - NO verificado: sesión realmente vencida, cerrar sesión real, Admin/General con su correo, iPhone/tablet, cámara real, que el registro reciba un error real de producción.
+
+## (25) 2026-12-16 — Cerrar sesión vuelve a /panel (Worker e0403dec)
+- Defecto mío: el botón enviaba a `/cdn-cgi/access/logout` sin destino; Access devolvía a la raíz (app vieja) y parecía que no se cerraba. Ahora usa `?returnTo=<origen>/panel` (documentado por Cloudflare).
+- La sesión de la aplicación de Access dura 24 h (leído en el panel de Cloudflare, sin cambios): entrar directo dentro de ese plazo es normal; para salir hay que usar Cerrar sesión.
+- Publicado: Worker e0403dec (retorno a9a816c3). Verificado: rutas sin sesión → 302, foto real 200, catálogo 200, panel carga como Super con el código nuevo.
+- Pendiente: Leo prueba Cerrar sesión real (debe pedir correo al abrir /panel en otra pestaña).
