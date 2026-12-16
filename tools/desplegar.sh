@@ -14,7 +14,7 @@ for a in "$@"; do case "$a" in --confirmo) CONFIRMO=1;; --solo-listar) LISTAR=1;
 
 if [[ -n "$(git status --porcelain --untracked-files=no)" ]]; then echo "✗ Hay cambios sin confirmar en archivos del proyecto. Haz commit primero (se despliega lo confirmado, no lo del disco)."; exit 1; fi
 
-ARCHIVOS=(assets colores.json favicon.ico index.html functions)
+ARCHIVOS=(assets colores.json favicon.ico index.html functions _redirects)
 [[ "$DESTINO" == "prueba" ]] && ARCHIVOS+=(prototipo-panel.html revision.html)
 
 TMP="$(mktemp -d)"; trap 'rm -rf "${TMP:?}"' EXIT

@@ -1,0 +1,6 @@
+# Accesos cortos al panel de administración (Cloudflare Access pide el código al correo, igual que siempre).
+# El panel NO vive aquí: estas reglas solo redirigen al Worker, que sigue protegido por Access.
+/panel   https://supreme-nails-captura-fotos-production.trespa-paginas.workers.dev/panel 302
+/panel/  https://supreme-nails-captura-fotos-production.trespa-paginas.workers.dev/panel 302
+/admin   https://supreme-nails-captura-fotos-production.trespa-paginas.workers.dev/panel 302
+/admin/  https://supreme-nails-captura-fotos-production.trespa-paginas.workers.dev/panel 302
