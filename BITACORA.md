@@ -456,3 +456,10 @@ El dueño pidió editar las fotos de una carpeta de prueba (12 frascos de gel "S
 - Pruebas: entorno `wrangler.pruebas-fotos.toml` (Sheet = COPIA + R2 local) — nunca escribe el Sheet/R2 reales.
 - NO probado: rol General en vivo, iPhone, tablet, cámara real. Falta prueba conjunta en producción (foto real + Agotado, reversible).
 - App vieja NO se apaga hasta cumplir `PANEL_PARIDAD_APP_FOTOS.md`.
+
+## (21) 2026-12-16 — Accesos cortos al panel (opción A) publicados
+- Una CNAME `panel.supremenails.co` → workers.dev NO funciona: un Worker solo admite dominio propio si el dominio está en Cloudflare (docs: Custom Domains). Namecheap no se tocó (siguen A @ → Shopify, CNAME catalogo y www).
+- Hecho: `_redirects` en el catálogo: `/panel` y `/admin` (con y sin barra final) → 302 al panel del Worker. Access sigue pidiendo el código al correo. `tools/desplegar.sh` ahora incluye `_redirects` en la lista de archivos.
+- Producción: despliegue Pages 7140f3b9 (commit ed9f32b). Punto de retorno: c19f5014 (el anterior).
+- Nombre propio limpio (que quede en la barra) solo con dominio nuevo en Cloudflare (~10 USD/año): decisión pendiente de Leo.
+- Roles: probados por simulación local (`ROL_LOCAL_PRUEBA`, solo fuera de producción): Super/Admin/General correctos en servidor y pantalla.
