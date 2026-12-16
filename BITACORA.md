@@ -469,3 +469,17 @@ El dueño pidió editar las fotos de una carpeta de prueba (12 frascos de gel "S
 - `/revision` ahora responde 403 a General. Probado con Super/Admin/General en la copia de pruebas (375 y 1440 px).
 - Publicado: Worker versión 3f6e3357 (punto de retorno ec497017). Verificado en producción (solo lectura): rol Super, 597 productos, sin desborde.
 - Pendiente: probar «Cerrar sesión» real con Leo; aviso de sesión vencida; gestión de personas/roles desde el panel (decisión aparte).
+
+## (23) 2026-12-16 — Aviso de sesión vencida, registro de errores con código y AUDITORÍA (NO publicado todavía)
+- Construido y probado en local (commits 14ef84e, 899b926, 7615a43 del repo del Worker). Producción sigue en el Worker 3f6e3357; todo espera el OK de Leo.
+- **Registro de errores:** el usuario ve «mensaje + (código E-ÁREA-XXXX)»; el detalle técnico queda en R2 `estado/errores/` (solo Super lo lee, 30 días, fuera del respaldo). Código determinista por huella del error; un error igual no se guarda dos veces al día; tope de 400 distintos por día; solo se devuelve código si quedó guardado.
+- **Aviso de sesión vencida:** las llamadas del panel llevan `X-Requested-With`: con eso Access contesta 401 legible (verificado con curl en producción) en vez de un 302 ilegible. Una caída de las llaves de Access da 500 con código, no «sesión vencida».
+- **Auditoría independiente (subagente) + mía.** Hallazgos y estado:
+  - CRÍTICO (corregido): las rutas heredadas `/api/estado|disponibilidad|sesion|objetivos|fotos|fotos/intercambiar` (escritura) NO revisaban rol: un correo General podía usar la app vieja o llamar a mano y cambiar fotos/estado. Ahora guardia por defecto: sesión + no General + Origin propio. `/admin/*` sigue protegido solo por su aplicación de Access (solo Super; otra audiencia de token).
+  - `/fotos/` público entregaba cualquier clave de R2 (hoy en producción: `estado/no-disponibles.json` y `objetivos-fotos.json` son públicos). Ahora solo fotos `{código}/{n}.jpg` y `web400|web800/…webp`. Dirección rota (`%E0%A4%A`) → 404 en vez de error 502 registrado.
+  - Registro: Cache API no funciona en workers.dev (dedupe cambiado a R2); listados con cursor; «24 h» = 24 h reales; insignia independiente del filtro; limpieza sin el límite de 1000; el respaldo ya no copia el registro (traía correos y nunca se borraba).
+  - Cola de fotos: bucle infinito con una foto dañada (ahora la marca fallida con código); 401 no es fallo permanente; fotos de otra persona en el mismo teléfono no se suben con mi sesión; el aviso al registro se reinicia al reintentar; el aviso del navegador no choca con «Volver a entrar».
+  - Accesibilidad: hoja lateral como diálogo (foco, Tab, Escape, zona inerte, nombres). Aviso de sesión sobre el recorte de foto (z-index 300).
+  - Diagnóstico: `upload_source_maps`, `version_metadata` (versión del Worker en cada error) y `observability` activados en wrangler.toml (se aplican al publicar).
+- **Pruebas automáticas nuevas** (`npm test`, `npm run test:roles` en el repo del Worker): 13 unitarias (registro + Access) y 126 comprobaciones de roles (3 roles × 42 rutas) contra servidores locales.
+- **Pendiente / límites:** sin probar con sesión real vencida, iPhone/tablet, cámara real ni Admin/General con su propio correo; sin límite por usuario al reportar errores (solo dedupe + tope diario; 4 personas autenticadas); el servidor acepta bytes no-imagen como foto (la app valida antes); la Cache API tampoco funciona para la copia de 20 s de `/api/panel/datos` (solo rendimiento).
