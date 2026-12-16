@@ -477,3 +477,9 @@ El dueño pidió editar las fotos de una carpeta de prueba (12 frascos de gel "S
 - Auditoría independiente + propia: se corrigieron hallazgos de seguridad y robustez (control de roles en el servidor, qué entrega la ruta pública de fotos, cola de subida, accesibilidad). Por seguridad el detalle de lo corregido NO se publica aquí mientras producción no tenga el arreglo; está en la bitácora local de Leo.
 - Pruebas automáticas nuevas en el repo del Worker (`npm test`, `npm run test:roles`).
 - Pendiente: publicar con OK de Leo y verificar en producción.
+
+## (24) 2026-12-16 — Paquete de la auditoría PUBLICADO (Worker a9a816c3)
+- Publicado con el OK de Leo: aviso de sesión vencida, registro de errores con código, guardia de rol en las rutas de escritura heredadas, /fotos solo sirve fotos, cola de subida y accesibilidad corregidas, mapas de origen + versión en cada error + observability.
+- Punto de retorno: 3f6e3357. (Comando: npx wrangler rollback 3f6e3357-c9b3-4703-bb29-3dd81377f9ba --env production)
+- Verificado en producción (solo lectura): sin sesión todas las rutas del panel, /revision, /admin/* y las APIs → login (302); con X-Requested-With → 401. /fotos/estado/no-disponibles.json, objetivos-fotos.json y estado/errores/* → 404 (antes eran públicos); una foto real sigue 200. Como Super: panel con 597 productos, menú de cuenta con Registro de errores, app vieja y su lista (1975) cargan. Catálogo 200 y /panel redirige.
+- NO verificado: sesión realmente vencida, cerrar sesión real, Admin/General con su correo, iPhone/tablet, cámara real, que el registro reciba un error real de producción.
