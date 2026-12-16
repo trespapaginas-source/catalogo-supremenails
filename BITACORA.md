@@ -446,3 +446,13 @@ El dueño pidió editar las fotos de una carpeta de prueba (12 frascos de gel "S
 - Con OK de Leo. Worker de fotos **4d35f92c-9a37-4abe-8dc9-b0f150ce2485** (commit 2148cea). **Punto de retorno:** 2eba529a-7f99-4f1a-a08b-f1ffcb1bbec7.
 - **Verificado en producción** (sesión de Leo, solo lecturas, ventana de 1685 px): entorno `production`, rol super, 597 productos, clase `wide` activa, lista+ficha, menú Productos/Galería, sin desborde horizontal. `/panel`, `/api/panel/datos`, `/api/panel/yo` y POST `/api/panel/color` sin sesión → 302 a Access.
 - **Siguiente:** etapa C (subir fotos en bloque desde el panel), luego D (agotado/ocultar, también en bloque) y E (retirar la app vieja). Pendientes sueltos: prueba reversible del panel con Leo, copia externa de fotos, tablet (<1180 px), Galería agrupada.
+
+## (20) 2026-12-16 — Panel: fotos y estado desde el panel (etapas C y D) publicado
+- Roles guardados en PANEL_ROLES (secreto, no en el repo): Super = Leo; Admin = 2 correos del equipo; los demás = General (solo mira).
+- Dominio: `supremenails.co` está en Namecheap (apunta a Shopify); `catalogo` es un CNAME a Pages. No se mueve el DNS. Nombre corto propuesto `panel.supremenails.co` (un registro nuevo en Namecheap) — pendiente; antes debe quedar cubierto por Access (equipo y admin) y probarse sin sesión → login.
+- Worker panel publicado: versión e2c37b24 (anterior para volver: 0c426b0e). Commit local en el repo del Worker.
+- Nuevo: capa `/api/panel/op/*` (fotos, intercambiar, estado, disponibilidad, sesion, objetivos) con rol (General=403) y control de Origin; `/api/panel/estado` GET (leer) y POST (Visible/Agotado/No fotografiar; solo Super cambia «No fotografiar»; compare-and-set, historial, deshacer).
+- Panel cliente: Fotos (Captura/Buscar/Sesión) + Galería con todas las acciones de la app vieja; Sesión con categorías en hoja multi-selección y paginada; Buscar paginada; ficha con interruptores y acciones en bloque.
+- Pruebas: entorno `wrangler.pruebas-fotos.toml` (Sheet = COPIA + R2 local) — nunca escribe el Sheet/R2 reales.
+- NO probado: rol General en vivo, iPhone, tablet, cámara real. Falta prueba conjunta en producción (foto real + Agotado, reversible).
+- App vieja NO se apaga hasta cumplir `PANEL_PARIDAD_APP_FOTOS.md`.
